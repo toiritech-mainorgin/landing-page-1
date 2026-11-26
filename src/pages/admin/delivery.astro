@@ -22,6 +22,7 @@ import Admin from '../../layouts/Admin.astro';
         <option value="steadfast">Steadfast</option>
       </select>
     </div>
+    <div id="courierPathaoBox">
     <p class="sm" style="font-weight:700;margin-top:10px">Pathao</p>
     <div class="grid2">
       <div class="field"><label for="setPathaoClientId">Client ID</label><input class="inp" id="setPathaoClientId" autocomplete="off"></div>
@@ -33,12 +34,15 @@ import Admin from '../../layouts/Admin.astro';
     </div>
     <div class="field"><label for="setPathaoStore">Store ID</label><input class="inp" id="setPathaoStore" inputmode="numeric"></div>
     <p style="margin-top:8px"><button class="btn ghost sm" id="testPathao" type="button">Test Pathao Connection</button> <span class="sm" id="testPathaoMsg"></span></p>
+    </div>
+    <div id="courierSfBox">
     <p class="sm" style="font-weight:700;margin-top:10px">Steadfast</p>
     <div class="grid2">
       <div class="field"><label for="setSfApiKey">Api-Key</label><input class="inp" id="setSfApiKey" autocomplete="off"></div>
       <div class="field"><label for="setSfSecret">Secret-Key</label><input class="inp" id="setSfSecret" type="password" autocomplete="off"></div>
     </div>
     <p style="margin-top:8px"><button class="btn ghost sm" id="testSteadfast" type="button">Test Steadfast Connection</button> <span class="sm" id="testSteadfastMsg"></span></p>
+    </div>
     <p class="msg" id="delMsg2"></p>
     <button class="btn big" id="delSave2" type="button" style="margin-top:8px" data-i18n="btn_save_all">সব সেভ করুন</button>
   </div>

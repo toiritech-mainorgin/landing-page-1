@@ -1804,6 +1804,7 @@
       var s = res.data.settings || {};
       Object.keys(MAP).forEach(function (id) { if (el(id)) el(id).value = s[MAP[id]] || ''; });
       if (el('setDefCourier') && !s.default_courier) el('setDefCourier').value = 'pathao';
+      if (typeof syncCourierBoxes === 'function') syncCourierBoxes();
     });
     saves.forEach(function (sv) {
       var btn = el(sv.btn);
@@ -1981,6 +1982,17 @@
       render();
     });
   }
+
+  /* ── কুরিয়ার ফর্ম টগল: শুধু সিলেক্ট করা কুরিয়ারের তথ্যের ফর্মটাই দেখায় ── */
+  function syncCourierBoxes() {
+    var sel = el('setDefCourier');
+    var pb = el('courierPathaoBox');
+    var sb = el('courierSfBox');
+    if (!sel || !pb || !sb) return;
+    var v = sel.value || 'pathao';
+    pb.hidden = v !== 'pathao';
+    sb.hidden = v !== 'steadfast';
+  }
   function initDelivery() {
     settingsPage(
       {
@@ -1995,6 +2007,8 @@
         { btn: 'delSave2', msg: 'delMsg2', ids: ['setPathaoClientId', 'setPathaoClientSecret', 'setPathaoUser', 'setPathaoPass', 'setPathaoStore', 'setSfApiKey', 'setSfSecret', 'setDefCourier'] },
       ]
     );
+    if (el('setDefCourier')) el('setDefCourier').addEventListener('change', syncCourierBoxes);
+    syncCourierBoxes();
     [['testPathao', 'pathao', 'testPathaoMsg'], ['testSteadfast', 'steadfast', 'testSteadfastMsg']].forEach(function (cfg) {
       var btn = el(cfg[0]);
       if (!btn) return;

@@ -1,0 +1,15 @@
+---
+import Admin from '../../layouts/Admin.astro';
+---
+<Admin title="সাপোর্ট" active="support" heading="সাপোর্ট" headingKey="nav_support" sub="শুধু সাপোর্ট WhatsApp নম্বর — কাস্টমারের যেকোনো সমস্যা সরাসরি WhatsApp-এ আসবে" subKey="sub_support">
+  <div class="card panel" style="max-width:640px">
+    <div class="ph"><h3 data-i18n="sup_wa_h">সাপোর্ট WhatsApp নম্বর</h3></div>
+    <p class="sm mut" data-i18n="sup_wa_help">কাস্টমাররা তাদের অ্যাকাউন্ট পেজের সাপোর্ট বাটন থেকে এই নম্বরে সরাসরি WhatsApp-এ মেসেজ পাঠাতে পারবে। কোনো টিকিট সিস্টেম নেই — সব সাপোর্ট এই নম্বরেই হবে। খালি রাখলে দোকানের সাধারণ WhatsApp নম্বরটাই ব্যবহার হবে।</p>
+    <div class="field" style="margin-top:12px">
+      <label for="supWa" data-i18n="label_support_whatsapp">সাপোর্ট WhatsApp নম্বর (দেশের কোডসহ, যেমন 8801XXXXXXXXX)</label>
+      <input class="inp" id="supWa" placeholder="8801XXXXXXXXX">
+    </div>
+    <p class="msg" id="supMsg"></p>
+    <button class="btn" id="supSave" type="button" style="margin-top:8px" data-i18n="btn_save">সেভ করুন</button>
+  </div>
+</Admin>

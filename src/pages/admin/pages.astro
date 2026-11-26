@@ -1,0 +1,30 @@
+---
+import Admin from '../../layouts/Admin.astro';
+---
+<Admin title="Pages" active="pages" heading="Pages" headingKey="nav_pages" sub="The text of your About, delivery, refund and privacy pages — edit everything from here">
+  <div class="card panel">
+    <div class="ph"><h3 data-i18n="pages_h">📄 তথ্য পেজ</h3></div>
+    <div class="field"><label for="pgSlug" data-i18n="label_pick_page">পেজ বেছে নিন</label>
+      <select class="inp" id="pgSlug">
+        <option value="about" data-i18n="page_about">আমাদের সম্পর্কে</option>
+        <option value="delivery" data-i18n="page_delivery">ডেলিভারি তথ্য</option>
+        <option value="refund" data-i18n="page_refund">রিফান্ড ও রিটার্ন পলিসি</option>
+        <option value="privacy" data-i18n="page_privacy">প্রাইভেসি পলিসি</option>
+        <option value="terms">Terms & Conditions</option>
+      </select>
+    </div>
+    <div class="field"><label for="pgTitle" data-i18n="label_title">শিরোনাম</label><input class="inp" id="pgTitle"></div>
+    <div class="field"><label for="pgBody" data-i18n="label_body">বিষয়বস্তু</label>
+      <div style="display:flex;gap:6px;margin-bottom:6px">
+        <button class="btn ghost sm" type="button" data-fmt="bold"><b>B</b> Bold</button>
+        <button class="btn ghost sm" type="button" data-fmt="h">Heading</button>
+        <button class="btn ghost sm" type="button" data-fmt="li">• List item</button>
+      </div>
+      <textarea class="inp" id="pgBody" rows="12"></textarea>
+      <small class="mut">Formatting: **text** = bold · a line starting with "## " = heading · a line starting with "- " = list item. Preview: open the page on your site after saving.</small>
+    </div>
+    <p class="msg" id="pgMsg"></p>
+    <button class="btn" id="pgSave" type="button" data-i18n="btn_page_save">পেজ সেভ করুন</button>
+    <a class="btn ghost" id="pgPreview" href="/policy?slug=about" target="_blank" rel="noopener" style="margin-left:8px">Live preview ↗</a>
+  </div>
+</Admin>

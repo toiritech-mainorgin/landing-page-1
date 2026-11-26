@@ -1,0 +1,90 @@
+---
+import Admin from '../../layouts/Admin.astro';
+---
+<Admin title="Marketing & SEO" active="marketing" heading="Marketing & SEO" sub="Tracking pixels, server-side conversion tracking and search engine settings — everything is controlled from here, no code needed">
+  <div class="gw-tabs" role="tablist">
+    <button type="button" class="gw-tab on" data-mktab="tracking">Tracking & Pixels</button>
+    <button type="button" class="gw-tab" data-mktab="seo">SEO</button>
+    <button type="button" class="gw-tab" data-mktab="verify">Verification & Sitemap</button>
+  </div>
+
+  <div id="mkPaneTracking">
+    <div class="card panel">
+      <div class="ph"><h3>Meta Pixel (Facebook / Instagram ads)</h3></div>
+      <label class="authcheck" style="margin-bottom:12px"><input type="checkbox" id="mkMetaOn"> Enable Meta Pixel</label>
+      <div class="field"><label for="mkMetaId">Pixel ID</label><input class="inp" id="mkMetaId" placeholder="e.g. 123456789012345" autocomplete="off">
+        <p class="sm mut" style="margin-top:5px">Find it in Meta Events Manager → your pixel → Settings. With the pixel on, PageView, product views, add-to-cart, checkout and purchase are tracked automatically.</p></div>
+      <label class="authcheck" style="margin:14px 0 12px"><input type="checkbox" id="mkCapiOn"> Enable server-side tracking (Conversions API) — recommended</label>
+      <div class="field"><label for="mkMetaToken">Conversions API Access Token</label><input class="inp" id="mkMetaToken" type="password" autocomplete="off">
+        <p class="sm mut" style="margin-top:5px">Events Manager → your pixel → Settings → Conversions API → Generate access token. Server-side events recover the purchases that browsers block (iOS, ad-blockers) and are deduplicated with the browser pixel automatically. The token is stored only in your database and never shown on the website.</p></div>
+      <div class="field"><label for="mkMetaTest">Test Event Code (optional)</label><input class="inp" id="mkMetaTest" placeholder="e.g. TEST12345" autocomplete="off">
+        <p class="sm mut" style="margin-top:5px">While testing, paste the code from Events Manager → Test Events so server events land there. Remove it when you go live.</p></div>
+    </div>
+
+    <div class="card panel" style="margin-top:18px">
+      <div class="ph"><h3>Google</h3></div>
+      <label class="authcheck" style="margin-bottom:12px"><input type="checkbox" id="mkGtmOn"> Enable Google Tag Manager</label>
+      <div class="field"><label for="mkGtmId">GTM Container ID</label><input class="inp" id="mkGtmId" placeholder="e.g. GTM-XXXXXXX" autocomplete="off">
+        <p class="sm mut" style="margin-top:5px">From tagmanager.google.com. GTM lets you (or your marketer) add any future tag without touching the website.</p></div>
+      <label class="authcheck" style="margin:14px 0 12px"><input type="checkbox" id="mkGa4On"> Enable Google Analytics 4</label>
+      <div class="field"><label for="mkGa4Id">GA4 Measurement ID</label><input class="inp" id="mkGa4Id" placeholder="e.g. G-XXXXXXXXXX" autocomplete="off">
+        <p class="sm mut" style="margin-top:5px">From analytics.google.com → Admin → Data Streams. Ecommerce events (view item, add to cart, begin checkout, purchase) are sent automatically.</p></div>
+    </div>
+
+    <div class="card panel" style="margin-top:18px">
+      <div class="ph"><h3>TikTok Pixel</h3></div>
+      <label class="authcheck" style="margin-bottom:12px"><input type="checkbox" id="mkTtOn"> Enable TikTok Pixel</label>
+      <div class="field"><label for="mkTtId">TikTok Pixel ID</label><input class="inp" id="mkTtId" placeholder="e.g. CXXXXXXXXXXXXXXXXX" autocomplete="off">
+        <p class="sm mut" style="margin-top:5px">From TikTok Ads Manager → Tools → Events. Page views, product views, add-to-cart and purchases are tracked automatically.</p></div>
+    </div>
+
+    <div class="card panel" style="margin-top:18px">
+      <div class="ph"><h3>Custom code (advanced)</h3></div>
+      <div class="field"><label for="mkCustomHead">Code for the &lt;head&gt; of every page</label><textarea class="inp" id="mkCustomHead" rows="4" placeholder="<script>…</script>" style="font-family:ui-monospace,Menlo,monospace"></textarea>
+        <p class="sm mut" style="margin-top:5px">For any other tool's script (chat widgets, other pixels, verification tags). Paste only code from services you trust.</p></div>
+      <div class="field"><label for="mkCustomBody">Code before &lt;/body&gt; of every page</label><textarea class="inp" id="mkCustomBody" rows="4" placeholder="<script>…</script>" style="font-family:ui-monospace,Menlo,monospace"></textarea></div>
+    </div>
+  </div>
+
+  <div id="mkPaneSeo" hidden>
+    <div class="card panel">
+      <div class="ph"><h3>Search appearance</h3></div>
+      <div class="field"><label for="mkSeoHomeTitle">Homepage title (browser tab + Google result)</label><input class="inp" id="mkSeoHomeTitle" placeholder="e.g. Your Brand — Fresh Groceries, Delivered Daily" autocomplete="off">
+        <p class="sm mut" style="margin-top:5px">Leave empty to use the built-in homepage title.</p></div>
+      <div class="field"><label for="mkSeoDesc">Default meta description</label><textarea class="inp" id="mkSeoDesc" rows="3" placeholder="One or two sentences describing your shop — shown under your link in Google results and social shares."></textarea>
+        <p class="sm mut" style="margin-top:5px">Used on the homepage and as the fallback share description. Keep it under about 160 characters.</p></div>
+      <div class="field"><label>Social share image (Open Graph)</label>
+        <input type="hidden" id="mkOgImage">
+        <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+          <img id="mkOgImagePrev" alt="" style="width:120px;height:63px;object-fit:cover;border-radius:8px;border:1px solid var(--line);background:var(--soft)">
+          <label class="btn ghost sm" for="mkOgImageFile" style="cursor:pointer">Upload Image</label>
+          <input type="file" id="mkOgImageFile" accept="image/*" hidden>
+          <span class="sm mut" id="mkOgImageState">Shown when your links are shared on Facebook / WhatsApp. 1200×630 looks best.</span>
+        </div>
+      </div>
+      <p class="sm mut">Every product and category also has its own SEO title &amp; description fields inside its edit form — fill those for the pages you care about most. Product pages automatically carry price, stock and rating data for Google rich results.</p>
+    </div>
+
+  </div>
+
+  <div id="mkPaneVerify" hidden>
+    <div class="card panel">
+      <div class="ph"><h3>Google Search Console</h3></div>
+      <div class="field"><label for="mkGscCode">Verification code</label><input class="inp" id="mkGscCode" placeholder="Paste the code, or the whole <meta> tag from Google" autocomplete="off">
+        <p class="sm mut" style="margin-top:5px">In Search Console choose the "HTML tag" method and copy the code here. Then press Verify in Search Console.</p></div>
+      <ol class="sm" style="display:grid;gap:9px;padding-left:20px;line-height:1.55">
+        <li>Go to search.google.com/search-console and add your domain as a URL-prefix property.</li>
+        <li>Verify ownership with the code above.</li>
+        <li>Open Sitemaps in Search Console and submit: <b>sitemap.xml</b> — your sitemap is generated automatically at <a href="/sitemap.xml" target="_blank" rel="noopener">/sitemap.xml</a> and updates itself whenever products change.</li>
+        <li>Use URL Inspection → Request Indexing for your homepage and most important products.</li>
+      </ol>
+      <p class="sm mut" style="margin-top:10px">Honest note: this setup makes your site fully ready for Google — clean sitemap, product data and meta tags. Rankings themselves grow with time, content and links; no setting can guarantee a position.</p>
+    </div>
+
+  </div>
+
+  <p class="msg" id="mkMsg"></p>
+  <div style="margin-top:14px">
+    <button class="btn" type="button" id="mkSave">Save Marketing & SEO Settings</button>
+  </div>
+</Admin>

@@ -1,0 +1,116 @@
+---
+import Admin from '../../layouts/Admin.astro';
+---
+<Admin title="Payment Gateways" active="payments" heading="Payment Gateways" headingKey="gw_h" sub="Merchant gateway = automatic payment; otherwise manual Send Money — switch any time" subKey="gw_sub">
+  <p style="margin-bottom:14px"><a href="/admin/payments" class="sm" data-i18n="gw_back">← Back to Payments</a></p>
+
+  <div class="gw-tabs" role="tablist">
+    <button type="button" class="gw-tab on" data-gwtab="bkash">bKash</button>
+    <button type="button" class="gw-tab" data-gwtab="nagad">Nagad</button>
+  </div>
+  <div id="gwPaneBkash">
+  <div class="card panel">
+    <div class="ph"><h3 data-i18n="gw_mode_h">Payment mode</h3></div>
+    <label style="display:flex;gap:10px;align-items:flex-start;padding:12px;border:1px solid var(--line);border-radius:10px;cursor:pointer;margin-bottom:10px">
+      <input type="radio" name="gwMode" id="gwModeManual" value="manual" style="margin-top:3px">
+      <span><b data-i18n="gw_manual_t">Manual — Send Money</b><br>
+      <span class="sm mut" data-i18n="gw_manual_d">Customers send money to your bKash number and type the sender number + TrxID at checkout. Works with any personal/agent number. This is the default.</span></span>
+    </label>
+    <label style="display:flex;gap:10px;align-items:flex-start;padding:12px;border:1px solid var(--line);border-radius:10px;cursor:pointer">
+      <input type="radio" name="gwMode" id="gwModeGateway" value="gateway" style="margin-top:3px">
+      <span><b data-i18n="gw_auto_t">Automatic — Merchant Gateway</b><br>
+      <span class="sm mut" data-i18n="gw_auto_d">Customers pay on bKash's own secure page; the payment is verified by the server and the order is marked Paid automatically with its TrxID.</span></span>
+    </label>
+  </div>
+
+  <div class="card panel" id="gwCredCard" style="margin-top:18px" hidden>
+    <div class="ph"><h3 data-i18n="gw_cred_h">Merchant API credentials</h3></div>
+    <div class="field"><label for="gwEnv" data-i18n="gw_env">Environment</label>
+      <select class="inp" id="gwEnv"><option value="sandbox">Sandbox (testing)</option><option value="live">Live (real payments)</option></select>
+    </div>
+    <div class="grid2">
+      <div class="field"><label for="gwUsername">Username</label><input class="inp" id="gwUsername" autocomplete="off"></div>
+      <div class="field"><label for="gwPassword">Password</label><input class="inp" id="gwPassword" type="password" autocomplete="off"></div>
+    </div>
+    <div class="grid2">
+      <div class="field"><label for="gwAppKey">App Key</label><input class="inp" id="gwAppKey" autocomplete="off"></div>
+      <div class="field"><label for="gwAppSecret">App Secret</label><input class="inp" id="gwAppSecret" type="password" autocomplete="off"></div>
+    </div>
+    <p class="msg" id="gwTestMsg"></p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px">
+      <button class="btn ghost" id="gwTest" type="button" data-i18n="gw_test">Test Connection</button>
+    </div>
+    <p class="sm mut" style="margin-top:12px" data-i18n="gw_cred_note">Your credentials are stored only in your own website's database. Payments go directly to your bKash merchant account — this website never holds your money.</p>
+  </div>
+
+  <div class="card panel" style="margin-top:18px">
+    <div class="ph"><h3 data-i18n="gw_guide_h">How to get a bKash merchant gateway</h3></div>
+    <ol class="sm" style="display:grid;gap:9px;padding-left:20px;line-height:1.55">
+      <li data-i18n="gw_g1">You need a bKash Merchant Account — a personal or agent account cannot use the payment gateway. To open one you generally need: a trade license, TIN certificate, the owner's NID, and a bank account in the business's name.</li>
+      <li data-i18n="gw_g2">Register at developer.bkash.com and apply for Tokenized Checkout API access for your merchant account.</li>
+      <li data-i18n="gw_g3">bKash first gives you Sandbox credentials (Username, Password, App Key, App Secret). Paste them here, choose Environment = Sandbox, and press Test Connection — no real money moves in Sandbox.</li>
+      <li data-i18n="gw_g4">After bKash verifies your business and the agreement is signed, you receive Live credentials. Replace the four values, switch Environment = Live, test again, and save.</li>
+      <li data-i18n="gw_g5">Choose "Automatic — Merchant Gateway" above and save. From that moment the checkout's bKash option becomes "Pay with bKash" — you can switch back to Manual at any time.</li>
+    </ol>
+  </div>
+
+  <p class="msg" id="gwMsg"></p>
+  <button class="btn big" id="gwSave" type="button" style="margin-top:10px" data-i18n="gw_save">Save payment settings</button>
+  </div>
+
+  <div id="gwPaneNagad" hidden>
+  <div class="card panel">
+    <div class="ph"><h3 data-i18n="gw_mode_h">Payment mode</h3></div>
+    <label style="display:flex;gap:10px;align-items:flex-start;padding:12px;border:1px solid var(--line);border-radius:10px;cursor:pointer;margin-bottom:10px">
+      <input type="radio" name="ngMode" id="ngModeManual" value="manual" style="margin-top:3px">
+      <span><b data-i18n="gw_manual_t">Manual — Send Money</b><br>
+      <span class="sm mut" data-i18n="ng_manual_d">Customers send money to your Nagad number and type the sender number + TrxID at checkout. Works with any personal/agent number. This is the default.</span></span>
+    </label>
+    <label style="display:flex;gap:10px;align-items:flex-start;padding:12px;border:1px solid var(--line);border-radius:10px;cursor:pointer">
+      <input type="radio" name="ngMode" id="ngModeGateway" value="gateway" style="margin-top:3px">
+      <span><b data-i18n="gw_auto_t">Automatic — Merchant Gateway</b><br>
+      <span class="sm mut" data-i18n="ng_auto_d">Customers pay on Nagad's own secure page; the payment is verified by the server and the order is marked Paid automatically.</span></span>
+    </label>
+  </div>
+
+  <div class="card panel" id="ngCredCard" style="margin-top:18px" hidden>
+    <div class="ph"><h3 data-i18n="ng_cred_h">Merchant ID & RSA keys</h3></div>
+    <div class="field"><label for="ngEnv" data-i18n="gw_env">Environment</label>
+      <select class="inp" id="ngEnv"><option value="sandbox">Sandbox (testing)</option><option value="live">Live (real payments)</option></select>
+    </div>
+    <div class="grid2">
+      <div class="field"><label for="ngMerchantId" data-i18n="ng_mid">Merchant ID</label><input class="inp" id="ngMerchantId" autocomplete="off"></div>
+      <div class="field"><label for="ngMerchantNumber" data-i18n="ng_mnum">Merchant wallet number (optional)</label><input class="inp" id="ngMerchantNumber" autocomplete="off"></div>
+    </div>
+    <div class="field"><label for="ngPrivateKey" data-i18n="ng_priv">Your RSA private key</label>
+      <textarea class="inp mono" id="ngPrivateKey" rows="5" style="font-size:.72rem" autocomplete="off" spellcheck="false"></textarea>
+    </div>
+    <div class="field"><label for="ngPublicKey" data-i18n="ng_pub">Nagad's RSA public key</label>
+      <textarea class="inp mono" id="ngPublicKey" rows="5" style="font-size:.72rem" autocomplete="off" spellcheck="false"></textarea>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px">
+      <button class="btn ghost" id="ngGenKeys" type="button" data-i18n="ng_gen">Generate my RSA key pair</button>
+      <button class="btn ghost" id="ngTest" type="button" data-i18n="gw_test">Test Connection</button>
+    </div>
+    <div class="field" id="ngGenPubWrap" style="margin-top:12px" hidden>
+      <label for="ngGenPub" data-i18n="ng_genpub">Your public key — upload this in the Nagad merchant portal</label>
+      <textarea class="inp mono" id="ngGenPub" rows="5" style="font-size:.72rem" readonly></textarea>
+    </div>
+    <p class="msg" id="ngTestMsg"></p>
+    <p class="sm mut" style="margin-top:10px" data-i18n="ng_cred_note">Your keys are stored only in your own website's database. Payments go directly to your Nagad merchant account — this website never holds your money.</p>
+  </div>
+
+  <div class="card panel" style="margin-top:18px">
+    <div class="ph"><h3 data-i18n="ng_guide_h">How to get a Nagad merchant gateway</h3></div>
+    <ol class="sm" style="display:grid;gap:9px;padding-left:20px;line-height:1.55">
+      <li data-i18n="ng_g1">You need a Nagad merchant account with the payment gateway enabled — a personal or agent account cannot use it. Apply through Nagad's merchant portal or your account manager; standard business documents are needed.</li>
+      <li data-i18n="ng_g2">Nagad enables the gateway on your merchant account and gives you a Merchant ID. Sandbox details are also issued by Nagad after approval (Nagad has no public demo credentials).</li>
+      <li data-i18n="ng_g3">Generate your RSA key pair with the button above: your private key stays here, and you upload the public key in the Nagad merchant portal. Nagad's own public key is available in the same portal — paste it here.</li>
+      <li data-i18n="ng_g4">Choose Environment = Sandbox first and press Test Connection. When Nagad gives you Live access, switch Environment = Live, test again, and save with "Automatic — Merchant Gateway" selected.</li>
+    </ol>
+  </div>
+
+  <p class="msg" id="ngMsg"></p>
+  <button class="btn big" id="ngSave" type="button" style="margin-top:10px" data-i18n="gw_save">Save payment settings</button>
+  </div>
+</Admin>

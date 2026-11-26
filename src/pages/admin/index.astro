@@ -1,0 +1,46 @@
+---
+import Admin from '../../layouts/Admin.astro';
+---
+<Admin title="ড্যাশবোর্ড" active="dash" heading="ড্যাশবোর্ড" headingKey="nav_dash" sub="আপনার দোকানের সর্বশেষ চিত্র" subKey="sub_dash">
+  <div class="card panel dashfilter">
+    <div class="dfchips">
+      <button class="dfchip" type="button" data-preset="today" data-i18n="df_today">আজ</button>
+      <button class="dfchip on" type="button" data-preset="7d" data-i18n="df_7d">শেষ ৭ দিন</button>
+      <button class="dfchip" type="button" data-preset="30d" data-i18n="df_30d">শেষ ৩০ দিন</button>
+      <button class="dfchip" type="button" data-preset="custom" data-i18n="df_custom">কাস্টম</button>
+    </div>
+    <div class="dfcustom" id="dfCustom" hidden>
+      <div class="field"><label for="dfFrom" data-i18n="df_from">থেকে</label><input class="inp" type="date" id="dfFrom"></div>
+      <div class="field"><label for="dfTo" data-i18n="df_to">পর্যন্ত</label><input class="inp" type="date" id="dfTo"></div>
+      <button class="btn" type="button" id="dfApply" data-i18n="df_apply">দেখুন</button>
+    </div>
+  </div>
+  <div class="stat-grid" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">
+    <div class="card stat"><div class="lb" data-i18n="stat_total_orders">মোট অর্ডার</div><div class="v" id="stOrders">—</div></div>
+    <div class="card stat"><div class="lb" data-i18n="stat_total_sales">মোট বিক্রি</div><div class="v" id="stRevenue">—</div></div>
+    <div class="card stat"><div class="lb" data-i18n="stat_delivered">ডেলিভার্ড</div><div class="v" id="stDelivered">—</div></div>
+    <div class="card stat"><div class="lb" data-i18n="stat_returned">রিটার্ন</div><div class="v" id="stReturned">—</div></div>
+    <div class="card stat"><div class="lb" data-i18n="stat_pending">পেন্ডিং</div><div class="v" id="stPending">—</div></div>
+    <div class="card stat"><div class="lb" data-i18n="stat_cancelled">ক্যানসেল</div><div class="v" id="stCancelled">—</div></div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start" class="adm-2col">
+    <div class="card panel" style="margin-bottom:0">
+      <div class="ph"><h3 data-i18n="top_products">সেরা বিক্রিত প্রোডাক্ট</h3></div>
+      <div id="topProdList" style="display:grid;gap:6px"><p class="mut">—</p></div>
+    </div>
+    <div class="card panel" style="margin-bottom:0">
+      <div class="ph"><h3 data-i18n="low_stock">স্টক কম (≤৫)</h3></div>
+      <div id="lowStockList" style="display:grid;gap:6px"><p class="mut">—</p></div>
+    </div>
+  </div>
+  <style>
+    .dashfilter{padding:14px 16px}
+    .dfchips{display:flex;gap:8px;flex-wrap:wrap}
+    .dfchip{padding:8px 16px;border-radius:99px;border:1.5px solid var(--line,#E3E8E0);background:transparent;font:inherit;font-weight:700;font-size:.88rem;cursor:pointer;color:inherit}
+    .dfchip.on{background:var(--brand);border-color:var(--brand);color:#fff}
+    .dfcustom{display:flex;gap:12px;align-items:end;flex-wrap:wrap;margin-top:14px}
+    .dfcustom .field{flex:1;min-width:140px;margin:0}
+    @media(max-width:900px){.adm-2col{grid-template-columns:minmax(0,1fr) !important}}
+    @media(max-width:480px){.dfcustom{flex-direction:column;align-items:stretch}.dfcustom .field{min-width:0}}
+  </style>
+</Admin>

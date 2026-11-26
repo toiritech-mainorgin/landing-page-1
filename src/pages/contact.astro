@@ -1,0 +1,62 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Contact">
+  <div class="wrap pagebody">
+    <h1>Contact Us</h1>
+    <p class="mut" style="margin-bottom:22px">Get in touch with us for any question — WhatsApp gets you the fastest reply.</p>
+    <div style="display:grid;gap:14px">
+      <div class="card" style="display:flex;gap:14px;align-items:center">
+        <span style="font-size:1.6rem">💬</span>
+        <div><b>WhatsApp</b><br><a class="gtxt b" id="ctWa" href="#" target="_blank" rel="noopener">Send a message</a></div>
+      </div>
+      <div class="card" style="display:flex;gap:14px;align-items:center">
+        <span style="font-size:1.6rem">📞</span>
+        <div><b>Phone</b><br><span id="ctPhone">—</span></div>
+      </div>
+      <div class="card" style="display:flex;gap:14px;align-items:center">
+        <span style="font-size:1.6rem">✉️</span>
+        <div><b>Email</b><br><span id="ctEmail">—</span></div>
+      </div>
+      <div class="card" style="display:flex;gap:14px;align-items:center">
+        <span style="font-size:1.6rem">📍</span>
+        <div><b>Address</b><br><span id="ctAddress">—</span></div>
+      </div>
+      <div class="card">
+        <b style="display:block;margin-bottom:4px">Send Us A Message</b>
+        <p class="sm mut" style="margin-bottom:14px">Fill in the form — your message opens in WhatsApp, ready to send.</p>
+        <form id="ctForm" style="display:grid;gap:10px">
+          <input class="inp" id="ctName" placeholder="Your name">
+          <input class="inp" id="ctPhoneIn" placeholder="Your mobile number" inputmode="tel">
+          <textarea class="inp" id="ctMsgIn" rows="3" placeholder="Write your question…"></textarea>
+          <button class="btn" type="submit">Send via WhatsApp</button>
+        </form>
+      </div>
+      <div class="card" id="faqs">
+        <b style="display:block;margin-bottom:6px">Frequently Asked Questions</b>
+        <div id="faqList" style="display:grid;gap:4px"></div>
+      </div>
+    </div>
+  </div>
+  <script is:inline>
+    var waNum = '';
+    fetch('/api/site-config').then(function (r) { return r.json(); }).then(function (d) {
+      var c = d.config || {};
+      waNum = c.whatsapp || '';
+      var wa = document.getElementById('ctWa');
+      wa.href = 'https://wa.me/' + (c.whatsapp || '');
+      wa.textContent = c.phoneDisplay || 'Send a message';
+      document.getElementById('ctPhone').textContent = c.phoneDisplay || '—';
+      document.getElementById('ctEmail').textContent = c.email || '—';
+      document.getElementById('ctAddress').textContent = c.address || '—';
+    }).catch(function () {});
+    document.getElementById('ctForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var name = document.getElementById('ctName').value.trim();
+      var phone = document.getElementById('ctPhoneIn').value.trim();
+      var msg = document.getElementById('ctMsgIn').value.trim();
+      var text = 'Hello! ' + (name ? 'I am ' + name + '. ' : '') + msg + (phone ? ' (My number: ' + phone + ')' : '');
+      window.open('https://wa.me/' + waNum + '?text=' + encodeURIComponent(text), '_blank', 'noopener');
+    });
+  </script>
+</Base>

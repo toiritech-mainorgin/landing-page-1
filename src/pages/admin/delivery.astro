@@ -1,0 +1,45 @@
+---
+import Admin from '../../layouts/Admin.astro';
+---
+<Admin title="Delivery & Courier" active="delivery" heading="Delivery & Courier" headingKey="nav_delivery" sub="Delivery charges and courier (Pathao / Steadfast) booking settings">
+  <div class="card panel">
+    <div class="ph"><h3>🚚 Delivery Charges</h3></div>
+    <div class="grid2">
+      <div class="field"><label for="setDin" data-i18n="label_din">ঢাকার ভিতরে ডেলিভারি চার্জ (৳)</label><input class="inp" id="setDin" type="number" min="0"></div>
+      <div class="field"><label for="setDout" data-i18n="label_dout">ঢাকার বাইরে ডেলিভারি চার্জ (৳)</label><input class="inp" id="setDout" type="number" min="0"></div>
+    </div>
+    <p class="sm mut" style="margin-top:10px">০ বসালে ওই জোনে ডেলিভারি চার্জ ০ টাকা হবে।</p>
+    <p class="msg" id="delMsg"></p>
+    <button class="btn big" id="delSave" type="button" style="margin-top:8px" data-i18n="btn_save_all">সব সেভ করুন</button>
+  </div>
+
+  <div class="card panel">
+    <div class="ph"><h3 data-i18n="settings_courier_h">📦 কুরিয়ার ইন্টিগ্রেশন (Pathao / Steadfast)</h3></div>
+    <p class="sm mut" data-i18n="courier_help">আপনার নিজের কুরিয়ার মার্চেন্ট অ্যাকাউন্টের API তথ্য এখানে বসান — তাহলে অর্ডার পেজ থেকে এক ক্লিকে সরাসরি পার্সেল বুকিং হবে। Pathao-র তথ্য পাবেন Pathao Merchant প্যানেলের API অংশে; Steadfast-এর Api-Key ও Secret-Key পাবেন Steadfast পোর্টালের API অংশে।</p>
+    <div class="field"><label for="setDefCourier" data-i18n="label_def_courier">ডিফল্ট কুরিয়ার</label>
+      <select class="inp" id="setDefCourier">
+        <option value="pathao">Pathao</option>
+        <option value="steadfast">Steadfast</option>
+      </select>
+    </div>
+    <p class="sm" style="font-weight:700;margin-top:10px">Pathao</p>
+    <div class="grid2">
+      <div class="field"><label for="setPathaoClientId">Client ID</label><input class="inp" id="setPathaoClientId" autocomplete="off"></div>
+      <div class="field"><label for="setPathaoClientSecret">Client Secret</label><input class="inp" id="setPathaoClientSecret" type="password" autocomplete="off"></div>
+    </div>
+    <div class="grid2">
+      <div class="field"><label for="setPathaoUser" data-i18n="label_courier_user">মার্চেন্ট Username (ইমেইল)</label><input class="inp" id="setPathaoUser" autocomplete="off"></div>
+      <div class="field"><label for="setPathaoPass" data-i18n="label_courier_pass">মার্চেন্ট Password</label><input class="inp" id="setPathaoPass" type="password" autocomplete="off"></div>
+    </div>
+    <div class="field"><label for="setPathaoStore">Store ID</label><input class="inp" id="setPathaoStore" inputmode="numeric"></div>
+    <p style="margin-top:8px"><button class="btn ghost sm" id="testPathao" type="button">Test Pathao Connection</button> <span class="sm" id="testPathaoMsg"></span></p>
+    <p class="sm" style="font-weight:700;margin-top:10px">Steadfast</p>
+    <div class="grid2">
+      <div class="field"><label for="setSfApiKey">Api-Key</label><input class="inp" id="setSfApiKey" autocomplete="off"></div>
+      <div class="field"><label for="setSfSecret">Secret-Key</label><input class="inp" id="setSfSecret" type="password" autocomplete="off"></div>
+    </div>
+    <p style="margin-top:8px"><button class="btn ghost sm" id="testSteadfast" type="button">Test Steadfast Connection</button> <span class="sm" id="testSteadfastMsg"></span></p>
+    <p class="msg" id="delMsg2"></p>
+    <button class="btn big" id="delSave2" type="button" style="margin-top:8px" data-i18n="btn_save_all">সব সেভ করুন</button>
+  </div>
+</Admin>

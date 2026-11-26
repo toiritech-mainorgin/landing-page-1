@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Policy">
+  <div class="wrap pagebody">
+    <h1 id="pageTitle">Policy</h1>
+    <div class="txt" id="pageBody">Loading…</div>
+  </div>
+  <script is:inline>
+    function renderRich(elm, text) {
+      function esc(t) { return t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+      var lines = String(text || '').split(/\n/);
+      var html = '', inList = false;
+      lines.forEach(function (ln) {
+        var t = ln.trim();
+        var inline = function (x) { return esc(x).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>'); };
+        if (t.indexOf('- ') === 0) { if (!inList) { html += '<ul>'; inList = true; } html += '<li>' + inline(t.slice(2)) + '</li>'; return; }
+        if (inList) { html += '</ul>'; inList = false; }
+        if (t.indexOf('## ') === 0) html += '<h3>' + inline(t.slice(3)) + '</h3>';
+        else if (t) html += '<p>' + inline(t) + '</p>';
+      });
+      if (inList) html += '</ul>';
+      elm.innerHTML = html;
+    }
+  </script>
+  <script is:inline>
+    (function () {
+      var slug = new URLSearchParams(location.search).get('slug') || 'privacy';
+      fetch('/api/site-config').then(function (r) { return r.json(); }).then(function (d) {
+        var p = (d.pages || {})[slug];
+        if (p) {
+          document.getElementById('pageTitle').textContent = p.title;
+          renderRich(document.getElementById('pageBody'), p.body);
+          document.title = p.title;
+        } else {
+          document.getElementById('pageBody').textContent = 'Page not found.';
+        }
+      }).catch(function () {});
+    })();
+  </script>
+</Base>

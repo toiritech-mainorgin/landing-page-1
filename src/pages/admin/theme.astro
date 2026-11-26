@@ -1,0 +1,114 @@
+---
+import Admin from '../../layouts/Admin.astro';
+---
+<Admin title="থিম স্টুডিও" active="theme" heading="থিম স্টুডিও" headingKey="nav_theme" sub="দোকানের রঙ, বাটনের আকার ও ফন্ট — সেভ করলেই পুরো সাইটে সাথে সাথে বদলে যাবে" subKey="sub_theme">
+  <div class="card panel">
+    <div class="ph"><h3 data-i18n="theme_custom_h"> নিজের রঙ বাছুন</h3></div>
+    <div class="grid2">
+      <div class="field"><label for="thBrand" data-i18n="label_brand_color">প্রধান রঙ (বাটন, লিংক)</label>
+        <div class="th-colorrow"><input type="color" id="thBrand" style="width:56px;height:44px;border:1.5px solid var(--line);border-radius:10px;background:#fff"><input class="inp mono" id="thBrandHex" style="flex:1"></div>
+      </div>
+      <div class="field"><label for="thDark" data-i18n="label_dark_color">গাঢ় রঙ (হেডার, ফুটার)</label>
+        <div class="th-colorrow"><input type="color" id="thDark" style="width:56px;height:44px;border:1.5px solid var(--line);border-radius:10px;background:#fff"><input class="inp mono" id="thDarkHex" style="flex:1"></div>
+      </div>
+      <div class="field"><label for="thAccent" data-i18n="label_accent_color">অ্যাকসেন্ট রঙ (অফার, ছাড়ের ব্যাজ)</label>
+        <div class="th-colorrow"><input type="color" id="thAccent" style="width:56px;height:44px;border:1.5px solid var(--line);border-radius:10px;background:#fff"><input class="inp mono" id="thAccentHex" style="flex:1"></div>
+      </div>
+    </div>
+    <p class="sm mut" data-i18n="theme_color_note">বাটনের ওপরের লেখার রঙ (গাঢ়/সাদা) প্রধান রঙের উজ্জ্বলতা দেখে নিজে নিজেই ঠিক হয়ে যাবে।</p>
+  </div>
+
+  <div class="card panel">
+    <div class="ph"><h3 data-i18n="theme_surface_h"> পেজ ও কার্ডের রঙ</h3></div>
+    <div class="grid2">
+      <div class="field"><label for="thBg" data-i18n="label_bg_color">পেছনের রঙ (পুরো পেজের ব্যাকগ্রাউন্ড)</label>
+        <div class="th-colorrow"><input type="color" id="thBg" style="width:56px;height:44px;border:1.5px solid var(--line);border-radius:10px;background:#fff"><input class="inp mono" id="thBgHex" style="flex:1"></div>
+      </div>
+      <div class="field"><label for="thSurface" data-i18n="label_surface_color">কার্ডের রঙ (প্রোডাক্ট/প্যাকেজ কার্ড)</label>
+        <div class="th-colorrow"><input type="color" id="thSurface" style="width:56px;height:44px;border:1.5px solid var(--line);border-radius:10px;background:#fff"><input class="inp mono" id="thSurfaceHex" style="flex:1"></div>
+      </div>
+      <div class="field"><label for="thSurface2" data-i18n="label_surface2_color">বিকল্প সারফেস (হাইলাইট প্যানেল)</label>
+        <div class="th-colorrow"><input type="color" id="thSurface2" style="width:56px;height:44px;border:1.5px solid var(--line);border-radius:10px;background:#fff"><input class="inp mono" id="thSurface2Hex" style="flex:1"></div>
+      </div>
+      <div class="field"><label for="thText" data-i18n="label_text_color">লেখার রঙ</label>
+        <div class="th-colorrow"><input type="color" id="thText" style="width:56px;height:44px;border:1.5px solid var(--line);border-radius:10px;background:#fff"><input class="inp mono" id="thTextHex" style="flex:1"></div>
+      </div>
+      <div class="field"><label for="thMuted" data-i18n="label_muted_color">হালকা লেখার রঙ (ছোট বিবরণ)</label>
+        <div class="th-colorrow"><input type="color" id="thMuted" style="width:56px;height:44px;border:1.5px solid var(--line);border-radius:10px;background:#fff"><input class="inp mono" id="thMutedHex" style="flex:1"></div>
+      </div>
+      <div class="field"><label for="thBorder" data-i18n="label_border_color">বর্ডারের রঙ</label>
+        <div class="th-colorrow"><input type="color" id="thBorder" style="width:56px;height:44px;border:1.5px solid var(--line);border-radius:10px;background:#fff"><input class="inp mono" id="thBorderHex" style="flex:1"></div>
+      </div>
+    </div>
+    <p class="sm mut" data-i18n="theme_surface_note">যেমন: ব্যাকগ্রাউন্ড সাদা, কার্ড হালকা ধূসর-নীল, লেখা গাঢ় — তাহলেই পুরো সাইট হালকা থিমে বদলে যাবে।</p>
+  </div>
+
+  <div class="card panel">
+    <div class="ph"><h3 data-i18n="theme_style_h"> স্টাইল</h3></div>
+    <div class="grid2">
+      <div class="field"><label for="thRadius" data-i18n="label_radius">কোণার আকার (বাটন ও কার্ড)</label>
+        <select class="inp" id="thRadius">
+          <option value="10">Standard (10)</option>
+          <option value="18" data-i18n="radius_round">গোল (বন্ধুসুলভ)</option>
+          <option value="14" data-i18n="radius_medium">মাঝারি গোল</option>
+          <option value="16" data-i18n="radius_fashion">বেশি গোল (ফ্যাশন)</option>
+          <option value="8" data-i18n="radius_light">হালকা গোল</option>
+          <option value="2" data-i18n="radius_square">চৌকো (কর্পোরেট)</option>
+        </select>
+      </div>
+      <div class="field"><label for="thFont" data-i18n="label_font">ফন্ট (পুরো ওয়েবসাইট)</label>
+        <select class="inp" id="thFont">
+          <option value="modern" data-i18n="font_modern">ডিফল্ট (Poppins + Hind Siliguri Fixed by Fahim)</option>
+          <option value="poppins">Poppins</option>
+          <option value="inter">Inter</option>
+          <option value="roboto">Roboto</option>
+          <option value="manrope">Manrope</option>
+          <option value="hind-siliguri">Hind Siliguri (Fixed by Fahim)</option>
+          <option value="noto-sans-bengali">Noto Sans Bengali</option>
+          <option value="baloo-da-2">Baloo Da 2</option>
+          <option value="tiro-bangla">Tiro Bangla</option>
+          <option value="serif" data-i18n="font_serif">Noto Serif Bengali</option>
+          <option value="playfair-display">Playfair Display</option>
+          <option value="custom" data-i18n="font_custom"> আমার আপলোড করা কাস্টম ফন্ট</option>
+        </select>
+      </div>
+    </div>
+    <div class="card" style="background:var(--soft);border:none;margin-top:6px">
+      <p class="sm" style="font-weight:700;margin-bottom:6px" data-i18n="custom_font_h"> কাস্টম ফন্ট আপলোড</p>
+      <p class="sm mut" data-i18n="custom_font_help">নিজের ফন্ট ফাইল (.woff2 / .woff / .ttf, সর্বোচ্চ 2MB) আপলোড করুন — তারপর উপরের ফন্ট তালিকা থেকে "কাস্টম ফন্ট" বেছে থিম সেভ করুন।</p>
+      <p class="sm" id="thFontState" style="margin:8px 0">—</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+        <label class="btn ghost sm" style="cursor:pointer"><span data-i18n="btn_font_upload"> ফন্ট ফাইল বাছুন</span><input type="file" id="thFontFile" accept=".woff2,.woff,.ttf" hidden></label>
+        <button class="btn ghost sm" id="thFontRemove" type="button" data-i18n="btn_font_remove">কাস্টম ফন্ট মুছুন</button>
+      </div>
+      <p class="msg" id="thFontMsg"></p>
+    </div>
+    <div class="card" style="background:var(--soft);border:none;margin-top:6px">
+      <p class="sm mut" style="margin-bottom:10px" data-i18n="live_preview">লাইভ ঝলক:</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+        <button class="btn" type="button" id="thPreviewBtn" data-i18n="sample_btn">নমুনা বাটন</button>
+        <span class="offbadge" style="position:static">-২৫%</span>
+        <b class="head-font" style="font-size:1.3rem" data-i18n="sample_head">নমুনা শিরোনাম</b>
+        <span class="price">৳৯৯৯</span>
+      </div>
+    </div>
+    <p class="msg" id="thMsg"></p>
+    <button class="btn big" id="thSave" type="button" style="margin-top:12px" data-i18n="btn_theme_save">থিম সেভ করুন</button>
+  </div>
+
+  <div class="card panel" style="max-width:680px">
+    <div class="ph"><h3 data-i18n="sec_h">👁️ হোমপেজ সেকশন</h3></div>
+    <p class="sm mut" style="margin-bottom:16px" data-i18n="sec_intro">কোন সেকশন হোমপেজে দেখাবে তা এখান থেকে চালু/বন্ধ করুন — সেভ করলেই সাইটে সাথে সাথে চালু হবে।</p>
+    <div style="display:grid">
+      <div class="secrow"><div style="flex:1;min-width:0"><b>হিরো সেকশন</b><div class="mut sm">Hero — শিরোনাম ও ছবি</div></div><label class="switch"><input type="checkbox" id="sec_hero" checked><span class="track"></span></label></div>
+      <div class="secrow"><div style="flex:1;min-width:0"><b>ট্রাস্ট স্ট্রিপ</b><div class="mut sm">Trust strip — ডেলিভারি/পেমেন্ট আইটেম</div></div><label class="switch"><input type="checkbox" id="sec_trust" checked><span class="track"></span></label></div>
+      <div class="secrow"><div style="flex:1;min-width:0"><b>প্রোডাক্ট সেকশন</b><div class="mut sm">Products grid</div></div><label class="switch"><input type="checkbox" id="sec_products" checked><span class="track"></span></label></div>
+      <div class="secrow"><div style="flex:1;min-width:0"><b>খাঁটি গুড় চেনার উপায়</b><div class="mut sm">Identify section</div></div><label class="switch"><input type="checkbox" id="sec_identify" checked><span class="track"></span></label></div>
+      <div class="secrow"><div style="flex:1;min-width:0"><b>প্যাকেজ সেকশন</b><div class="mut sm">Packages / combos</div></div><label class="switch"><input type="checkbox" id="sec_packages" checked><span class="track"></span></label></div>
+      <div class="secrow"><div style="flex:1;min-width:0"><b>ক্রেতার রিভিউ</b><div class="mut sm">Review slider</div></div><label class="switch"><input type="checkbox" id="sec_reviews" checked><span class="track"></span></label></div>
+      <div class="secrow"><div style="flex:1;min-width:0"><b>সাধারণ জিজ্ঞাসা (FAQ)</b><div class="mut sm">FAQ accordion</div></div><label class="switch"><input type="checkbox" id="sec_faq" checked><span class="track"></span></label></div>
+    </div>
+    <p class="msg" id="secMsg"></p>
+    <button class="btn big" id="secSave" type="button" style="margin-top:10px" data-i18n="btn_sec_save">সেকশন সেভ করুন</button>
+  </div>
+</Admin>

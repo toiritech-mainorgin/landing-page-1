@@ -1,0 +1,42 @@
+---
+import Admin from '../../layouts/Admin.astro';
+---
+<Admin title="অফার" active="offers" heading="অফার" headingKey="nav_offers" sub="প্রোডাক্ট বেছে একসাথে পার্সেন্ট বা ফ্ল্যাট ছাড় বসান — ছাড় সরালেই আগের দাম ফিরে আসবে" subKey="sub_offers">
+  <div class="card panel">
+    <div class="ph"><h3 data-i18n="off_h">সব প্রোডাক্ট</h3><span class="chip2" id="offCount">—</span></div>
+    <input class="inp" id="offSearch" data-i18n-ph="off_search_ph" placeholder="Search products…" style="margin-bottom:12px">
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:6px">
+      <div class="field" style="margin:0;min-width:150px">
+        <label for="offType" data-i18n="off_type_label">ছাড়ের ধরন</label>
+        <select class="inp" id="offType">
+          <option value="percent" data-i18n="off_type_percent">পার্সেন্ট (%)</option>
+          <option value="flat" data-i18n="off_type_flat">ফ্ল্যাট (৳)</option>
+        </select>
+      </div>
+      <div class="field" style="margin:0;width:140px">
+        <label for="offAmount" data-i18n="off_amount_label">ছাড়ের পরিমাণ</label>
+        <input class="inp" id="offAmount" type="number" min="1" placeholder="20">
+      </div>
+      <button class="btn" id="offApply" type="button" data-i18n="off_apply">সিলেক্ট করা প্রোডাক্টে বসান</button>
+      <button class="btn ghost" id="offRemove" type="button" data-i18n="off_remove">সিলেক্ট করা থেকে অফার সরান</button>
+    </div>
+    <p class="msg" id="offMsg"></p>
+    <label style="display:flex;gap:8px;align-items:center;padding:8px 2px;cursor:pointer;border-bottom:1px solid var(--line)">
+      <input type="checkbox" id="offAll" style="width:17px;height:17px">
+      <span class="sm b" data-i18n="off_select_all">দেখানো সবগুলো সিলেক্ট করুন</span>
+      <span class="sm mut" id="offSelCount"></span>
+    </label>
+    <div id="offList" style="display:grid"></div>
+    <p class="mut" id="offEmpty" hidden data-i18n="off_none">কোনো প্রোডাক্ট পাওয়া যায়নি।</p>
+  </div>
+  <style is:global>
+    .offrow{display:flex;gap:10px;align-items:center;padding:9px 2px;border-bottom:1px solid var(--line)}
+    .offrow img{width:44px;height:44px;object-fit:cover;border-radius:8px;border:1px solid var(--line);flex:none;background:#fff}
+    .offrow .offnoimg{width:44px;height:44px;border-radius:8px;border:1px dashed var(--line);flex:none;display:flex;align-items:center;justify-content:center;color:var(--mut);font-size:1rem;background:var(--soft)}
+    .offrow input[type=checkbox]{width:17px;height:17px;flex:none}
+    .offrow.hasoffer{cursor:pointer}
+    .offtag{display:inline-block;background:#E7F6EC;color:#177245;border-radius:999px;padding:2px 9px;font-size:.74rem;font-weight:700;white-space:nowrap;vertical-align:middle}
+    .offtag.off{background:#EDEEF0;color:#6B7280}
+    .offpanel{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:10px 12px;background:var(--soft);border-bottom:1px solid var(--line)}
+  </style>
+</Admin>

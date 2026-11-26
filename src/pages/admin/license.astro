@@ -1,0 +1,17 @@
+---
+import Admin from '../../layouts/Admin.astro';
+---
+<Admin title="লাইসেন্স" active="license" heading="লাইসেন্স" headingKey="nav_license" sub="এই ওয়েবসাইটের Toiri Tech লাইসেন্সের তথ্য" subKey="sub_license">
+  <div class="card panel" style="max-width:640px">
+    <div class="ph"><h3 data-i18n="lic_status_h"> লাইসেন্সের অবস্থা</h3><span class="chip2" id="licState">—</span></div>
+    <div style="display:grid;gap:12px" id="licInfo">
+      <p class="mut" data-i18n="lic_loading">লোড হচ্ছে…</p>
+    </div>
+    <div style="border-top:1px solid var(--line);margin-top:18px;padding-top:16px">
+      <h3 style="margin-bottom:8px" data-i18n="lic_notes_h">জেনে রাখুন</h3>
+      <p class="sm mut"><span data-i18n="lic_note1">• এই লাইসেন্সটি শুধু এই ডোমেইনের জন্যই চালু — অন্য ডোমেইনে সাইট বসালে লাইসেন্স মিলবে না।</span><br>
+      <span data-i18n="lic_note2">• ডোমেইন বদলাতে চাইলে Toiri Tech সাপোর্টে যোগাযোগ করুন — পুরনো অ্যাক্টিভেশন রিসেট করে দেওয়া হবে।</span><br>
+      <span data-i18n="lic_note3">• আপডেট ও সাপোর্ট শুধু লাইসেন্সধারী আসল ক্রেতার জন্যই প্রযোজ্য।</span></p>
+    </div>
+  </div>
+</Admin>

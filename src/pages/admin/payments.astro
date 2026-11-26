@@ -1,0 +1,30 @@
+---
+import Admin from '../../layouts/Admin.astro';
+---
+<Admin title="Payments" active="payments" heading="Payments" headingKey="nav_payments" sub="bKash/Nagad numbers, merchant gateways and coupons — everything about payments in one place">
+  <div class="card panel">
+    <div class="ph"><h3 data-i18n="settings_pay_h">💳 পেমেন্ট নম্বর (Send Money)</h3></div>
+    <div class="grid2">
+      <div class="field"><label for="setBkash" data-i18n="label_bkash">বিকাশ নম্বর (Send Money)</label><input class="inp" id="setBkash"></div>
+      <div class="field"><label for="setNagad" data-i18n="label_nagad">নগদ নম্বর (Send Money)</label><input class="inp" id="setNagad"></div>
+    </div>
+    <div style="border:1.5px dashed #D97706;border-radius:12px;padding:14px 16px;margin:4px 0 6px;background:#FFF9F1">
+      <p style="font-weight:700;color:#8A4B00"><span data-i18n="gw_callout_t">Merchant Account? Take Payments Automatically</span></p>
+      <p class="sm" style="margin:5px 0 10px" data-i18n="gw_callout_d">If you have a bKash or Nagad merchant account with API access, customers can pay on the provider's own payment page and the order is marked Paid automatically — no Send Money, no TrxID typing.</p>
+      <a class="btn" href="/admin/bkash" style="background:linear-gradient(90deg,#E2136E 0%,#EE4023 55%,#F6921E 100%);border:none" data-i18n="gw_callout_btn">I have a merchant account — set it up</a>
+    </div>
+    <p class="msg" id="payMsg"></p>
+    <button class="btn big" id="paySave" type="button" style="margin-top:8px" data-i18n="btn_save_all">সব সেভ করুন</button>
+  </div>
+
+  <div class="card panel">
+    <div class="ph"><h3>Payment Methods</h3></div>
+    <p class="sm mut" style="margin-bottom:12px">Turn a method off to hide it from checkout completely. Cash on Delivery is on by default.</p>
+    <label style="display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)"><input type="checkbox" id="payCodTgl"> <span><b>Cash on Delivery</b><br><span class="sm mut">Customer pays when the parcel arrives.</span></span></label>
+    <label style="display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)"><input type="checkbox" id="payBkashTgl"> <span><b>bKash</b><br><span class="sm mut">Send Money number above — or the merchant gateway, if set up.</span></span></label>
+    <label style="display:flex;gap:10px;align-items:center;padding:10px 0"><input type="checkbox" id="payNagadTgl"> <span><b>Nagad</b><br><span class="sm mut">Send Money number above — or the merchant gateway, if set up.</span></span></label>
+    <p class="msg" id="payMsg3"></p>
+    <button class="btn big" id="paySave3" type="button" style="margin-top:8px" data-i18n="btn_save_all">Save all</button>
+    <p class="sm mut" style="margin-top:12px">Coupons have moved to their own page: <a href="/admin/coupons"><b>Finance & Marketing → Coupons</b></a></p>
+  </div>
+</Admin>

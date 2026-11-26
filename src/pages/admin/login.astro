@@ -1,0 +1,69 @@
+---
+import '../../styles/global.css';
+---
+<!DOCTYPE html><html lang="bn"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>অ্যাডমিন লগইন</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="/fonts/fonts.css">
+</head>
+<body>
+<button class="btn ghost sm" id="langToggle" type="button" style="position:fixed;top:14px;right:14px;z-index:5">EN</button>
+<div class="setupwrap">
+  <div class="setupcard" style="max-width:420px">
+    <p style="font-size:2rem"></p>
+    <h1 data-i18n="login_h">অ্যাডমিন লগইন</h1>
+    <p class="mut" style="margin-bottom:20px" data-i18n="login_sub">আপনার দোকানের প্যানেলে ঢুকতে লগইন করুন।</p>
+    <div class="field"><label for="liUser" data-i18n="label_username">ইউজারনেম</label><input class="inp" id="liUser" autocomplete="username"></div>
+    <div class="field"><label for="liPass" data-i18n="label_password">পাসওয়ার্ড</label>
+      <div style="display:flex;gap:8px">
+        <input class="inp" id="liPass" type="password" autocomplete="current-password">
+        <button class="btn ghost sm" type="button" id="liEye" aria-label="Show password" title="Show / hide password" style="flex:none;display:inline-flex;align-items:center;justify-content:center;padding:0 12px"><span id="liEyeOn"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg></span><span id="liEyeOff" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.9 5.2A16.4 16.4 0 0 0 2.5 12S6 18.5 12 18.5c1.7 0 3.2-.5 4.5-1.2M9.9 6.1A10.4 10.4 0 0 1 12 5.5c6 0 9.5 6.5 9.5 6.5a17.5 17.5 0 0 1-2.9 3.6M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3.5 3.5l17 17"/></svg></span></button>
+      </div>
+    </div>
+    <p class="msg" id="liMsg"></p>
+    <button class="btn big" id="liBtn" style="width:100%" data-i18n="btn_login">লগইন করুন</button>
+    <p class="sm mut" style="text-align:center;margin-top:14px"><span data-i18n="login_setup_q">এখনো সেটআপ করেননি? </span><a class="gtxt b" href="/setup" data-i18n="login_setup_link">প্রথম সেটআপ করুন</a></p>
+  </div>
+</div>
+<script is:inline src="/js/admin-i18n.js?v=3" defer></script>
+<script is:inline>
+  (function () {
+    var $ = function (id) { return document.getElementById(id); };
+    fetch('/api/admin/me').then(function (r) { if (r.ok) location.href = '/admin'; }).catch(function () {});
+    $('liEye').addEventListener('click', function () {
+      var p = $('liPass');
+      var show = p.type === 'password';
+      p.type = show ? 'text' : 'password';
+      $('liEyeOn').hidden = show;
+      $('liEyeOff').hidden = !show;
+      $('liEye').setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+    });
+    function go() {
+      var msg = $('liMsg');
+      $('liBtn').disabled = true;
+      fetch('/api/admin/login', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ username: $('liUser').value, password: $('liPass').value }),
+      }).then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+        .then(function (res) {
+          if (res.ok && res.d.ok) { location.href = '/admin'; return; }
+          msg.style.color = '#B03A3A';
+          msg.textContent = (res.d && res.d.message) || (window.t ? window.t('login_failed') : 'লগইন করা যায়নি।');
+          $('liBtn').disabled = false;
+        })
+        .catch(function () {
+          msg.style.color = '#B03A3A';
+          msg.textContent = window.t ? window.t('server_unreachable') : 'সার্ভারে যোগাযোগ করা যায়নি।';
+          $('liBtn').disabled = false;
+        });
+    }
+    $('liBtn').addEventListener('click', go);
+    $('liPass').addEventListener('keydown', function (e) { if (e.key === 'Enter') go(); });
+  })();
+</script>
+</body></html>

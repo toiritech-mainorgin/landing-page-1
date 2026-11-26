@@ -1,0 +1,61 @@
+---
+import Admin from '../../layouts/Admin.astro';
+---
+<Admin title="প্যাকেজ" active="packages" heading="প্যাকেজ / কম্বো" sub="কম্বো প্যাকেজ যোগ, এডিট ও বন্ধ করা">
+  <button class="btn sm" slot="topactions" id="pkgNewTop" type="button">+ নতুন প্যাকেজ</button>
+  <div style="display:grid;grid-template-columns:1.1fr 1fr;gap:20px;align-items:start" class="adm-2col">
+    <div class="card panel">
+      <div class="ph"><h3>সব প্যাকেজ</h3><span class="chip2" id="pkgCount">—</span></div>
+      <div id="pkgList" style="display:grid;gap:12px;grid-template-columns:minmax(0,1fr)"></div>
+    </div>
+    <div class="card panel">
+      <div class="ph"><h3 id="pkgFormTitle">নতুন প্যাকেজ</h3></div>
+      <div class="field"><label for="pkgName">প্যাকেজের নাম *</label><input class="inp" id="pkgName"></div>
+      <div class="field"><label for="pkgId">আইডি (ইংরেজি, খালি রাখলে অটো)</label><input class="inp mono" id="pkgId" placeholder="যেমন: family"></div>
+      <div class="grid2">
+        <div class="field"><label for="pkgPrice">দাম (৳) *</label><input class="inp" id="pkgPrice" type="number" min="1"></div>
+        <div class="field"><label for="pkgOld">আগের দাম (ছাড় দেখাতে, ঐচ্ছিক)</label><input class="inp" id="pkgOld" type="number" min="0"></div>
+      </div>
+      <div class="grid2">
+        <div class="field"><label for="pkgKg">মোট ওজন (কেজি)</label><input class="inp" id="pkgKg" type="number" step="0.5" min="0"></div>
+        <div class="field"><label for="pkgOrder">ক্রম</label><input class="inp" id="pkgOrder" type="number" value="0"></div>
+      </div>
+      <div class="field"><label for="pkgContents">ভিতরে যা আছে (এক লাইনে)</label><input class="inp" id="pkgContents" placeholder="পাটালি ১ কেজি + ঝোলা ১ কেজি"></div>
+      <div class="field"><label for="pkgBadge">ব্যাজ (ঐচ্ছিক)</label><input class="inp" id="pkgBadge" placeholder="সবচেয়ে জনপ্রিয়"></div>
+      <div class="field"><label>প্যাকেজের ছবি</label><input type="hidden" id="pkgImage">
+        <div style="display:flex;gap:10px;align-items:center">
+          <img id="pkgImagePrev" alt="" style="width:96px;height:54px;object-fit:cover;border-radius:8px;border:1px solid var(--line);visibility:hidden">
+          <label class="btn ghost sm" style="cursor:pointer">📷 Upload image<input type="file" id="pkgImageFile" accept="image/*" hidden></label>
+          <span class="sm mut" id="pkgImageState"></span>
+        </div>
+      </div>
+      <div class="field"><label>কম্বোর আইটেম (কার্ট সাজেশনের ম্যাচিংয়ে লাগে)</label>
+        <div id="pkgItems"></div>
+      </div>
+      <div class="field"><label for="pkgDesc">বিবরণ</label><textarea class="inp" id="pkgDesc" rows="3"></textarea></div>
+      <label class="checkline"><input type="checkbox" id="pkgActive" checked> <span>সক্রিয় (সাইটে দেখাবে)</span></label>
+      <p class="msg" id="pkgMsg"></p>
+      <div style="display:flex;gap:10px;margin-top:12px">
+        <button class="btn" id="pkgSave" type="button">সেভ করুন</button>
+        <button class="btn ghost" id="pkgCancel" type="button">নতুন প্যাকেজের ফর্ম</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card panel" data-dio="packages" style="margin-top:20px">
+    <div class="ph"><h3>Data Export / Import</h3></div>
+    <p class="sm mut" style="margin-bottom:12px">Backup or restore packages as CSV &mdash; package data only, images are not included, so restored packages start without images. Packages are matched by ID, so importing the same file twice adds nothing twice.</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end">
+      <div class="field" style="margin:0"><label>From date</label><input class="inp dio-from" type="date"></div>
+      <div class="field" style="margin:0"><label>To date</label><input class="inp dio-to" type="date"></div>
+      <button class="btn ghost sm dio-export" type="button">&#11015; Export CSV</button>
+    </div>
+    <p class="sm mut" style="margin:8px 0 0">Leave the dates empty to export everything. Nothing is ever deleted automatically.</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px">
+      <input type="file" class="dio-file" accept=".csv,text/csv">
+      <button class="btn sm dio-import" type="button">&#11014; Import CSV</button>
+    </div>
+    <p class="msg dio-msg" style="margin-top:8px"></p>
+  </div>
+  <style>@media(max-width:900px){.adm-2col{grid-template-columns:minmax(0,1fr) !important}}</style>
+</Admin>

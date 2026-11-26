@@ -1,0 +1,211 @@
+---
+import '../styles/global.css';
+interface Props { title: string; description?: string }
+const { title, description = '' } = Astro.props;
+---
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+{description && <meta name="description" content={description}>}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Noto+Serif+Bengali:wght@600;700&family=Noto+Sans+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/css/gur-theme.css?v=2">
+<link rel="icon" href="/api/favicon">
+<link rel="apple-touch-icon" href="/api/favicon">
+<script is:inline>
+  // Theme gate — the page stays hidden until the real theme arrives from the server,
+  // so changing the theme in the backend never flashes the old/default theme (FOUC).
+  document.documentElement.classList.add('tgate');
+  // Start the config fetch right now — it runs parallel to page rendering; shop.js uses this same promise
+  window.__cfgP = fetch('/api/site-config').then(function (r) { return r.json(); }).catch(function () { return null; });
+  // Last resort: if the API hangs, the gate lifts at 4s (the old 700ms cap was the root cause of the flash —
+  // on slow networks the gate lifted before the config arrived and the default theme showed)
+  setTimeout(function () { document.documentElement.classList.remove('tgate'); }, 4000);
+  // Theme cache — if cached, colours apply instantly
+  try {
+    var t = JSON.parse(localStorage.getItem('cs-theme') || 'null');
+    if (t) {
+      var r = document.documentElement.style;
+      r.setProperty('--brand', t.brand); r.setProperty('--brand-d', t.dark);
+      r.setProperty('--accent', t.accent); r.setProperty('--soft', t.soft);
+      r.setProperty('--radius', (t.radius || 10) + 'px');
+      // সারফেস ফিল্ড — ক্যাশে না থাকলে (পুরনো থিম) গুড় ডিফল্ট, যাতে রঙের ফ্ল্যাশ না হয়
+      var TD = { bg: '#131211', surface: '#1A1815', surface2: '#221D10', text: '#ECE5D3', muted: '#B9AD8D', border: '#3A3319' };
+      for (var k in TD) r.setProperty('--' + k, t[k] || TD[k]);
+      r.setProperty('--card', t.surface || TD.surface);
+      r.setProperty('--ink', t.text || TD.text);
+      r.setProperty('--mut', t.muted || TD.muted);
+      r.setProperty('--line', t.border || TD.border);
+      var onC = function (hex) {
+        var n = parseInt(String(hex || '').replace('#', ''), 16);
+        if (isNaN(n)) return '#171307';
+        var lum = (0.299 * ((n >> 16) & 255) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255;
+        return lum > 0.62 ? '#171307' : '#FFFFFF';
+      };
+      r.setProperty('--on-brand', onC(t.brand));
+      r.setProperty('--on-accent', onC(t.accent || t.brand));
+      var FAMS = { modern: "'Poppins','Hind Siliguri Fixed By Fahim',sans-serif", poppins: "'Poppins',sans-serif", inter: "'Inter',sans-serif", roboto: "'Roboto',sans-serif", manrope: "'Manrope',sans-serif", 'hind-siliguri': "'Hind Siliguri Fixed By Fahim',sans-serif", 'noto-sans-bengali': "'Noto Sans Bengali',sans-serif", 'baloo-da-2': "'Baloo Da 2',cursive", 'tiro-bangla': "'Tiro Bangla',serif", serif: "'Noto Serif Bengali',serif", 'playfair-display': "'Playfair Display',serif", custom: "'ShopCustom','Hind Siliguri Fixed By Fahim',sans-serif" };
+      var fam = FAMS[t.font || 'modern'] || FAMS.modern;
+      r.setProperty('--head-font', fam); r.setProperty('--body-font', fam);
+      if (t.font === 'custom') {
+        var st = document.createElement('style');
+        st.textContent = "@font-face{font-family:'ShopCustom';src:url('/api/font');font-display:swap}";
+        document.head.appendChild(st);
+      }
+    }
+  } catch (e) {}
+</script>
+</head>
+<body>
+<div class="annbar" id="annBar" hidden></div>
+<header class="site">
+  <div class="wrap hrow">
+    <button class="iconbtn burger" id="burgerBtn" aria-label="Menu">☰</button>
+    <div class="logowrap">
+      <a class="logo" href="/" id="logoTxt">খাঁটি <span>গুড়</span></a>
+      <small class="logotag" id="logoTag">খাঁটি খেজুরের গুড়ের রাজকীয় স্বাদ</small>
+    </div>
+    <form class="hsearch gb" id="searchForm">
+      <input id="searchInput" type="search" placeholder="Search in..." aria-label="Search products">
+      <button type="submit" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20.5 20.5 16.6 16.6"/></svg></button>
+    </form>
+    <div class="hacts">
+      <a class="hact" href="/track"><span class="hic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.5s-7.2-5.7-7.2-11.2a7.2 7.2 0 1 1 14.4 0c0 5.5-7.2 11.2-7.2 11.2z"/><circle cx="12" cy="10.2" r="2.6"/></svg></span><span class="hlab">Track Order</span></a>
+      <a class="hact" id="signBtn" href="/login"><span class="hic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.2" r="3.6"/><path d="M5 20.2c1.2-3.3 3.9-5 7-5s5.8 1.7 7 5"/></svg></span><span class="hlab" id="signLab">Sign In</span></a>
+      <button class="hact" id="cartBtn" type="button"><span class="hic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9.6" cy="20.2" r="1.5"/><circle cx="17.4" cy="20.2" r="1.5"/><path d="M2.8 3.2h2.1l2.4 12a1.6 1.6 0 0 0 1.6 1.3h7.8a1.6 1.6 0 0 0 1.6-1.3L20.2 7H6"/></svg></span><span class="hlab">Cart</span><span class="cartcount" id="cartCount" hidden>0</span></button>
+      <div class="hactwrap">
+        <button class="hact" id="moreBtn" type="button" aria-haspopup="true" aria-expanded="false"><span class="hic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7.5h16M4 12.5h16M4 17.5h9"/></svg></span><span class="hlab">More</span></button>
+        <div class="moremenu" id="moreMenu" hidden>
+          <a href="/contact#faqs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M9.4 9.2A2.7 2.7 0 1 1 12 11.9c-.8.3-1 .8-1 1.6"/><circle cx="11.6" cy="16.8" r=".4" fill="currentColor"/></svg>FAQs</a>
+          <a href="/about"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M8.5 5V3.8A1.8 1.8 0 0 1 10.3 2h3.4a1.8 1.8 0 0 1 1.8 1.8V5"/><circle cx="12" cy="11" r="2.2"/><path d="M7 18.5c.8-2 2.7-3 5-3s4.2 1 5 3"/></svg>About Us</a>
+          <a href="tel:01700000000" id="mmCall"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>Call Us</a>
+          <a href="https://wa.me/8801700000000" id="mmWa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="#25D366"><path d="M12 2.8a9.2 9.2 0 0 0-7.8 13.9L2.8 21.2l4.6-1.3A9.2 9.2 0 1 0 12 2.8zm5.2 12.6c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.1.3.7 1.2 1.6 1.9 1.1.9 2 1.2 2.3 1.3.3.1.5.1.6-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg>WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <nav class="gbnav"><div class="wrap gbnav-in" id="catNav"></div></nav>
+  </header>
+
+<div class="mdscrim" id="menuScrim" hidden></div>
+<aside class="menudrawer" id="menuDrawer" hidden aria-label="Menu">
+  <button type="button" class="md-x" id="menuClose" aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+  <div class="md-head">
+    <span class="md-avatar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.2" r="3.6"/><path d="M5 20.2c1.2-3.3 3.9-5 7-5s5.8 1.7 7 5"/></svg></span>
+    <div class="md-hello"><b id="mdHello">Hello there!</b><a href="/login" id="mdSignin">Signin</a></div>
+  </div>
+  <nav class="md-list" id="mCats"></nav>
+  <form id="mSearchForm" class="md-search">
+    <input class="inp" id="mSearchInput" type="search" placeholder="Search products…">
+  </form>
+</aside>
+
+<div class="searchbar" id="searchBar" hidden>
+  <form id="sbForm" class="sb-form">
+    <svg class="sb-ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2.2" fill="none"/><path d="m20.5 20.5-4.6-4.6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+    <input id="sbInput" type="search" placeholder="Search products…" autocomplete="off" aria-label="Search products">
+    <button type="button" class="sb-x" id="sbClose" aria-label="Close search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+  </form>
+</div>
+
+<main><slot /></main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <a class="logo flogo" href="/" id="footShopName">খাঁটি গুড়</a>
+        <p id="footTagline" style="opacity:.85;max-width:26em;margin-top:8px"></p>
+        <div id="footSocial" style="margin-top:14px;display:flex;gap:12px;font-size:1.3rem"></div>
+      </div>
+      <div>
+        <h4>Contact Us</h4>
+        <p id="footContact" style="opacity:.9;line-height:1.9"></p>
+      </div>
+      <div>
+        <h4 id="footQuickTitle">Quick Links</h4>
+        <a href="/">Home</a>
+        <a href="/#products">All Products</a>
+        <a href="/cart">Cart</a>
+        <a href="/track">Track Order</a>
+        <a href="/about">About Us</a>
+        <a href="/contact">Contact</a>
+      </div>
+      <div>
+        <h4>আমাদের গুড়</h4>
+        <a href="/#products">আমাদের গুড়</a>
+        <a href="/#packages">বিশেষ প্যাকেজ</a>
+        <a href="/track">অর্ডার ট্র্যাক</a>
+        <a href="/about">আমাদের সম্পর্কে</a>
+        <a href="/contact">যোগাযোগ</a>
+        <a href="/account">অ্যাকাউন্ট</a>
+      </div>
+      <div>
+        <h4 id="footImpTitle">Important Links</h4>
+        <a href="/policy?slug=delivery">Delivery Information</a>
+        <a href="/policy?slug=refund">Refund & Return Policy</a>
+        <a href="/policy?slug=privacy">Privacy Policy</a>
+        <a href="/policy?slug=terms">Terms & Conditions</a>
+      </div>
+    </div>
+    <div class="fbot">
+      <span id="footCopy"></span>
+      <span class="paylogos">
+        <img src="/img/pay/bkash.svg" alt="bKash">
+        <img src="/img/pay/nagad.svg" alt="Nagad">
+        <span class="paycod"><img src="/img/pay/cash.svg" alt="">Cash on Delivery</span>
+      </span>
+    </div>
+  </div>
+</footer>
+
+<a class="chatfloat" id="chatFloat" href="#" target="_blank" rel="noopener" aria-label="Chat with us"><svg viewBox="0 0 24 24"><path d="M12 2.8C6.4 2.8 2 6.7 2 11.6c0 2.8 1.5 5.3 3.9 6.9v3.7l3.5-2c.8.2 1.7.3 2.6.3 5.6 0 10-3.9 10-8.9S17.6 2.8 12 2.8z" fill="#fff"/><path d="M6.9 14.2 9.8 11l2.1 2.2 3.2-3.4 2 2.1-3.2 3.4-2.1-2.2-2.9 3.2z" fill="#F58220" transform="translate(0.6,-1.2) scale(0.92)"/></svg></a>
+<button class="floatcart" id="floatCart" type="button" aria-label="Open cart">
+  <span class="fc-top"><svg viewBox="0 0 24 24"><path d="M5.5 8h13l-1.1 11a2 2 0 0 1-2 1.8H8.6a2 2 0 0 1-2-1.8L5.5 8z"/><path d="M8.8 10V6.4a3.2 3.2 0 0 1 6.4 0V10"/></svg><span id="fcItems">0 Items</span></span>
+  <span class="fc-bot" id="fcTotal">৳0.00</span>
+</button>
+
+<nav class="mnav">
+  <a href="/"><svg viewBox="0 0 24 24"><path d="M3 11.2 12 4l9 7.2V20a1.6 1.6 0 0 1-1.6 1.6h-4.9v-6.1H9.5v6.1H4.6A1.6 1.6 0 0 1 3 20z" fill="currentColor"/></svg><span>Home</span></a>
+  <button type="button" id="mnavMenu"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.8" fill="currentColor"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8" fill="currentColor"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8" fill="currentColor"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.8" fill="currentColor"/></svg><span>Menu</span></button>
+  <a href="/cart"><svg viewBox="0 0 24 24"><path d="M3 4h2.4l2.3 12.2a1.8 1.8 0 0 0 1.8 1.5h7.9a1.8 1.8 0 0 0 1.8-1.4L20.8 8H6.1" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="21" r="1.5" fill="currentColor"/><circle cx="17.4" cy="21" r="1.5" fill="currentColor"/></svg><span class="mnbadge" id="mnavCartCount" hidden>0</span><span>Cart</span></a>
+  <button type="button" id="mnavSearch"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2.2" fill="none"/><path d="m20.5 20.5-4.6-4.6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Search</span></button>
+  <a href="/account" id="mnavAccount"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.2" r="3.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 20.2c1.2-3.3 3.9-5 7-5s5.8 1.7 7 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Account</span></a>
+</nav>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="cartDrawer" aria-label="Cart">
+  <header><b>SHOPPING CART</b><button class="closelink" id="drawerClose" aria-label="Close">Close →</button></header>
+  <div class="items" id="drawerItems"></div>
+  <div class="ymal" id="ymalWrap" hidden>
+    <h4>You May Also Like</h4>
+    <div class="ymal-nav">
+      <button type="button" class="ymal-arrow" id="ymalPrev" aria-label="Previous products"><svg viewBox="0 0 24 24"><path d="M14.5 5 7.5 12l7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="ymal-row" id="ymalRow"></div>
+      <button type="button" class="ymal-arrow" id="ymalNext" aria-label="Next products"><svg viewBox="0 0 24 24"><path d="m9.5 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
+  </div>
+  <footer>
+    <div class="trow"><span>Total</span><span id="drawerTotal">৳ 0.00</span></div>
+    <a class="btn checkoutbtn" href="/checkout">CHECKOUT</a>
+  </footer>
+</aside>
+<div class="toast" id="toast" role="status"></div>
+
+<div class="modal" id="promoPopup" hidden>
+  <div class="modal-card popcard">
+    <button class="modal-x" id="popClose" type="button" aria-label="Close"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+    <a id="popLink" href="#" style="display:block">
+      <img id="popImg" alt="Special offer" hidden style="width:100%;border-radius:12px;margin-bottom:14px">
+      <h3 id="popTitle" style="text-align:center"></h3>
+      <p id="popSub" class="mut" style="text-align:center;margin:8px 0 16px"></p>
+      <span class="btn big" style="width:100%">Shop Now</span>
+    </a>
+  </div>
+</div>
+
+<script is:inline src="/js/shop.js?v=37" defer></script>
+</body></html>

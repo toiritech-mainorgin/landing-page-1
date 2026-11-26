@@ -1,0 +1,25 @@
+---
+import Admin from '../../layouts/Admin.astro';
+---
+<Admin title="Product SEO" active="seo" heading="Product SEO" headingKey="nav_seo" sub="Pick any product from Inventory and set the title & description Google shows for its page — leave empty to use the product name and description automatically">
+  <div style="display:grid;grid-template-columns:1.1fr 1fr;gap:20px;align-items:start" class="adm-2col">
+    <div class="card panel">
+      <div class="ph"><h3>All Products</h3><span class="chip2" id="seoCount">—</span></div>
+      <input class="inp" id="seoSearch" placeholder="Search products…" style="margin-bottom:12px">
+      <div id="seoList" style="display:grid;gap:10px"></div>
+    </div>
+    <div class="card panel">
+      <div class="ph"><h3>SEO for Product</h3><span class="chip2" id="seoFormChip" hidden></span></div>
+      <p class="sm" style="margin:0 0 12px">Selected product: <b id="seoProdName">— none selected —</b></p>
+      <div class="field"><label for="seoTitle">SEO Title</label><input class="inp" id="seoTitle" placeholder="Leave empty to use the product name">
+        <p class="sm mut" style="margin-top:5px">This becomes the product page's title — shown in the browser tab and as the headline in Google search results.</p></div>
+      <div class="field"><label for="seoDesc">SEO Description</label><textarea class="inp" id="seoDesc" rows="3" placeholder="Leave empty to use the product description"></textarea>
+        <p class="sm mut" style="margin-top:5px">One or two sentences shown under the title in Google results and social shares.</p></div>
+      <p class="msg" id="seoMsg"></p>
+      <div style="display:flex;gap:10px;margin-top:12px">
+        <button class="btn" id="seoSave" type="button" disabled>Save SEO</button>
+      </div>
+    </div>
+  </div>
+  <style>@media(max-width:900px){.adm-2col{grid-template-columns:minmax(0,1fr) !important}}</style>
+</Admin>

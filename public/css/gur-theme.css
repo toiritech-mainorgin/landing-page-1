@@ -1,0 +1,176 @@
+/* খাঁটি গুড় — থিম ভাষা GB স্টোরফ্রন্ট পেজগুলোর জন্য (Base লেআউটে লোড হয়)
+   নোট: Astro-র বান্ডল করা global.css এই ফাইলের পরে লোড হয়, তাই একই specificity-তে
+   global.css জিতে যেত। সেজন্য সব ওভাররাইডে `:root ` prefix দিয়ে specificity বাড়ানো —
+   যাতে লোড-অর্ডার যাই হোক থিমই জেতে।
+   থিম সিস্টেম: অ্যাডমিন থিম স্টুডিওর রঙ shop.js/Base-এর ইনলাইন স্ক্রিপ্ট
+   --bg/--surface/--surface2/--text/--muted/--border (ক্যানোনিক্যাল) হিসেবে বসায়;
+   এখানকার --card/--ink/--mut/--line ওইগুলোরই alias। নিচের literal মানগুলো শুধু
+   JS না চললে দেখানো ডিফল্ট গুড় (চারকোল-গোল্ড) প্যালেট। */
+html:root{
+  --brand:#D4AF37; --brand-d:#A8842C; --accent:#D4AF37;
+  --soft:#221E18;
+  --bg:#131211; --surface:#1A1815; --surface2:#221D10;
+  --text:#ECE5D3; --muted:#B9AD8D; --border:#37312A;
+  --card:var(--surface); --ink:var(--text); --mut:var(--muted); --line:var(--border);
+  --on-brand:#171307; --on-accent:#171307;
+  --bg-deep:color-mix(in srgb, var(--bg) 78%, var(--surface2));
+  --head-font:'Hind Siliguri Fixed By Fahim',sans-serif;
+  --body-font:'Hind Siliguri Fixed By Fahim',sans-serif;
+  --save:#43A047; --best:#E53935;
+}
+:root body{background:var(--bg);color:var(--ink)}
+
+/* ── হেডার / ন্যাভ ── */
+:root header.site{background:color-mix(in srgb,var(--bg) 96%,transparent);box-shadow:0 1px 0 var(--line);border-bottom:1px solid var(--line)}
+:root .logo{color:var(--ink)}
+:root .logo span{color:var(--brand)}
+:root .logotag{color:var(--mut)}
+:root .gbnav{background:var(--bg-deep);border-bottom:1px solid var(--line)}
+:root .gbnav a{color:var(--ink)}
+:root .gbnav a:hover{background:color-mix(in srgb,var(--brand) 13%,transparent);color:var(--brand)}
+:root .gbnav a.on{background:var(--brand);color:var(--on-brand)}
+:root .annbar{background:var(--bg-deep);color:var(--brand)}
+:root .hsearch input{background:var(--card);color:var(--ink)}
+:root .hsearch input:focus{background:var(--card)}
+:root .hsearch button{color:var(--on-brand)}
+:root .hsearch.gb{background:var(--card);border-color:var(--line)}
+:root .hsearch.gb input{color:var(--ink)}
+:root .hsearch.gb button{color:var(--mut)}
+:root .hsearch.gb button:hover{color:var(--brand)}
+
+/* ── বাটন ── */
+:root .btn{color:var(--on-brand)}
+:root .btn:hover{color:var(--on-brand);background:var(--brand-d);border-color:var(--brand-d)}
+:root .btn.orange{color:var(--on-brand)}
+:root .btn.orange:hover{background:var(--brand-d);border-color:var(--brand-d);color:var(--on-brand)}
+:root .btn.orange.remove{background:var(--card);color:var(--best);border-color:var(--best)}
+:root .btn.darkg{background:var(--bg-deep);border-color:var(--bg-deep);color:var(--ink)}
+:root .btn.darkg:hover{background:var(--bg-deep);border-color:var(--brand);color:var(--brand)}
+:root .btn.dark{background:var(--bg-deep);border-color:var(--bg-deep);color:var(--ink)}
+:root .btn.ghost{color:var(--brand)}
+:root .btn.ghost:hover{background:var(--soft);color:var(--brand)}
+:root #coSubmit:hover{background:var(--brand-d);border-color:var(--brand-d)}
+:root .checkoutbtn:hover{background:var(--brand-d);border-color:var(--brand-d)}
+:root .buynow{color:var(--on-brand)}
+:root .buynow:hover{background:var(--brand-d);border-color:var(--brand-d)}
+:root .harrow{color:var(--on-brand)}
+:root .harrow:hover{background:var(--brand-d)}
+
+/* ── কার্ড ও সারফেস ── */
+:root .card,:root .pcard,:root .rcard,:root .why,:root .fitem,:root .tcard,
+:root .setupcard,:root .modal-card,:root .swatch,:root .catside,:root .pdtabs,
+:root .statchip,:root .gw-tab,:root .suggest,:root .moremenu,:root .drawer,
+:root .menudrawer,:root .searchbar,:root .subdrop{background:var(--card);color:var(--ink);border-color:var(--line)}
+:root .couponcard{background:var(--soft);color:var(--ink);border-color:var(--brand)}
+:root .pcard .pimg{background:var(--soft)}
+:root .tcard .timg{background:var(--soft)}
+:root .tabpanel .desc{color:var(--mut)}
+:root .modal-x{background:var(--card);color:var(--ink);border-color:var(--line)}
+:root .travatar{color:var(--on-brand)}
+:root .accavatar{color:var(--on-brand)}
+:root .cartcount{color:var(--on-brand)}
+:root .offbadge{color:var(--on-accent)}
+
+/* ── global.css-এর বাকি literal রঙ (হালকা থিমে ভাঙত) ── */
+:root .rcard p{color:var(--mut)}
+:root .rcard .rwho small{color:var(--mut)}
+:root .pagebody .txt{color:var(--ink)}
+:root .crumbs{color:var(--mut)}
+:root .crumbs a{color:var(--ink)}
+:root .sidecat{color:var(--ink)}
+:root .sidecat span{background:var(--soft);color:var(--mut)}
+:root .sidecat:hover{background:var(--soft)}
+:root .sidecat.on{color:var(--on-brand)}
+:root .sidecat.on span{background:rgba(255,255,255,.25);color:inherit}
+:root .chk{color:var(--ink)}
+:root .showres{color:var(--mut)}
+:root .tools-right label{color:var(--ink)}
+:root .accnav button{color:var(--ink)}
+:root .accnav button svg{color:var(--mut)}
+:root .statchip span{color:var(--mut)}
+:root .step{color:var(--mut)}
+:root .step::before{background:var(--line)}
+:root .step::after{background:var(--line)}
+:root .step.done::before{background:var(--brand);color:var(--on-brand)}
+:root .faqitem{border-bottom-color:var(--line)}
+:root .faqitem p{color:var(--mut)}
+:root .md-list{background:var(--soft)}
+:root .md-sub{color:var(--mut)}
+:root .md-chev{color:var(--mut)}
+:root .md-x{background:var(--soft);color:var(--ink)}
+:root .md-hello b,:root .md-hello a{color:var(--on-brand)}
+:root .sb-ic{color:var(--mut)}
+:root .sb-x{background:var(--card);color:var(--ink)}
+:root .moremenu a svg{color:var(--mut)}
+:root .moremenu a + a{border-top-color:var(--line)}
+:root .subdrop a.sd-sub{color:var(--mut)}
+:root .pprice del,:root .pd-price del,:root .tcard .pprice del{color:var(--mut)}
+:root .stepper button{color:var(--on-brand)}
+:root .catarrow{color:var(--on-brand)}
+:root .acc-chev:hover{background:var(--soft)}
+
+/* ── ফর্ম ও ছোট কন্ট্রোল ── */
+:root .inp{background:var(--card);color:var(--ink);border-color:var(--line)}
+:root .inp::placeholder{color:var(--mut)}
+:root .chip{background:var(--card);color:var(--ink);border-color:var(--line)}
+:root .chip.on{background:var(--brand);color:var(--on-brand);border-color:var(--brand)}
+:root .opt{background:var(--card);color:var(--ink);border-color:var(--line)}
+:root .opt.on{color:var(--brand);border-color:var(--brand)}
+:root .sortrow select,:root .tools-right select{background:var(--card);color:var(--ink);border-color:var(--line)}
+:root .qty button{background:var(--card);color:var(--ink)}
+:root .qty input{background:transparent;color:var(--ink)}
+:root .qtymini button{background:var(--card);color:var(--ink)}
+:root .stepper span{background:var(--card);color:var(--ink)}
+:root .filterbtn{background:var(--card);color:var(--ink);border-color:var(--line)}
+:root .catside-x{background:var(--card);color:var(--ink);border-color:var(--line)}
+:root .sb-x{background:var(--card);color:var(--ink)}
+:root .ymal-arrow{background:var(--card);color:var(--brand);border-color:var(--line)}
+:root .addbtn,:root .addbtn2,:root .loadmore{background:var(--card);color:var(--brand);border-color:var(--brand)}
+:root .addbtn:hover,:root .addbtn2:hover,:root .loadmore:hover{background:var(--brand);color:var(--on-brand);border-color:var(--brand)}
+
+/* ── সার্চযোগ্য জেলা/থানা কম্বোবক্স (চেকআউট) ── */
+:root .acombo{position:relative}
+:root .acombo-btn{width:100%;padding:11px 14px;border:1.5px solid var(--line);border-radius:calc(var(--radius) - 4px);font:inherit;background:var(--card);color:var(--ink);display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;text-align:left}
+:root .acombo-btn:disabled{opacity:.55;cursor:not-allowed}
+:root .acombo-btn.invalid{border-color:#B03A3A!important}
+:root .acombo-txt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+:root .acombo-txt.is-ph{color:var(--mut)}
+:root .acombo-chev{color:var(--brand);font-size:12px;flex:none}
+:root .acombo-drop{position:absolute;top:calc(100% + 6px);left:0;right:0;background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:0 16px 36px rgba(0,0,0,.5);z-index:90;overflow:hidden}
+:root .acombo-search{padding:8px;border-bottom:1px solid var(--line)}
+:root .acombo .acombo-q{width:100%;background:var(--bg);border:1px solid var(--line);color:var(--ink);font:inherit;font-size:16px;padding:8px 10px;border-radius:6px;outline:none}
+:root .acombo .acombo-q:focus{border-color:var(--brand)}
+:root .acombo-list{list-style:none;margin:0;padding:4px;max-height:min(248px,46vh);overflow-y:auto}
+:root .acombo-list li{padding:9px 10px;font-size:16px;color:var(--ink);cursor:pointer;border-radius:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+:root .acombo-list li:hover{background:var(--soft)}
+:root .acombo-list li.sel{background:var(--soft);color:var(--brand);font-weight:700}
+:root .acombo-list li.acombo-empty{color:var(--mut)}
+:root .acombo-list li.acombo-empty:hover{background:transparent}
+
+/* ── দাম ── */
+:root .price,:root .pd .bigprice,:root .citem .cp,:root .pd-price b{color:var(--brand)}
+:root .pd-price .perkg{font-size:.95rem;font-weight:600;color:var(--mut);margin-left:3px}
+
+/* ── ফ্লোটিং কার্ট / মোবাইল বটম বার / ড্রয়ার ── */
+:root .floatcart{background:var(--card);color:var(--ink)}
+:root .floatcart .fc-top{background:var(--brand);color:var(--on-brand)}
+:root .floatcart .fc-top svg{stroke:var(--on-brand)}
+:root .floatcart .fc-bot{color:var(--brand)}
+:root .mnav{background:var(--bg-deep);border-top:1px solid var(--line)}
+:root .mnav a,:root .mnav button{color:var(--ink)}
+:root .mnav a span.mnbadge{background:var(--brand);color:var(--on-brand)}
+:root .md-head{color:var(--on-brand)}
+:root .md-head a{color:var(--on-brand)}
+:root .md-avatar{background:rgba(0,0,0,.14);color:var(--on-brand)}
+:root .md-item{border-bottom-color:var(--line)}
+:root .mdscrim,:root .scrim{background:rgba(0,0,0,.6)}
+
+/* ── ফুটার / অন্যান্য ── */
+:root footer.site{background:var(--bg-deep);color:var(--ink)}
+:root footer.site h4{color:var(--ink)}
+:root footer.site .flogo{color:var(--ink)!important}
+:root footer.site .flogo span{color:var(--accent)}
+:root footer.site a:hover{color:var(--brand)}
+:root .fbot{border-top-color:var(--line)}
+:root .toast{background:var(--brand);color:var(--on-brand)}
+:root table.resp th,:root table.resp td{border-color:var(--line)}

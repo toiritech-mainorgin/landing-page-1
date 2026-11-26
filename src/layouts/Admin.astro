@@ -1,0 +1,115 @@
+---
+import '../styles/global.css';
+interface Props { title: string; active: string; heading: string; sub?: string; headingKey?: string; subKey?: string }
+const { title, active, heading, sub, headingKey, subKey } = Astro.props;
+const MENU = [
+  { group: '', gkey: '', items: [
+    { key: 'dash', href: '/admin', label: 'Dashboard' },
+    { key: 'orders', href: '/admin/orders', label: 'Orders' },
+    { key: 'customers', href: '/admin/customers', label: 'Customers' },
+    { key: 'inventory', href: '/admin/inventory', label: 'Inventory' },
+    { key: 'packages', href: '/admin/packages', label: 'Packages' },
+    { key: 'offers', href: '/admin/offers', label: 'Offers' },
+    { key: 'coupons', href: '/admin/coupons', label: 'Coupons' },
+    { key: 'payments', href: '/admin/payments', label: 'Payments' },
+    { key: 'delivery', href: '/admin/delivery', label: 'Delivery & Courier' },
+  ] },
+  { group: 'Marketing', gkey: 'marketing', items: [
+    { key: 'marketing', href: '/admin/marketing', label: 'Tracking Setup' },
+    { key: 'seo', href: '/admin/product-seo', label: 'Product SEO' },
+  ] },
+  { group: 'Settings', gkey: 'settings', items: [
+    { key: 'settings', href: '/admin/settings', label: 'Settings' },
+    { key: 'license', href: '/admin/license', label: 'License' },
+    { key: 'content', href: '/admin/content', label: 'Homepage & Content' },
+    { key: 'pages', href: '/admin/pages', label: 'Pages' },
+    { key: 'theme', href: '/admin/theme', label: 'Theme' },
+    { key: 'support', href: '/admin/support', label: 'Support' },
+  ] },
+];
+---
+<!DOCTYPE html><html lang="bn"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title} — Admin</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@600;700&family=Noto+Sans+Bengali:wght@400;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="icon" href="/api/favicon">
+<script is:inline>
+  try {
+    var t = JSON.parse(localStorage.getItem('cs-theme') || 'null');
+    if (t) {
+      var r = document.documentElement.style;
+      r.setProperty('--brand', t.brand); r.setProperty('--brand-d', t.dark);
+      r.setProperty('--accent', t.accent); r.setProperty('--soft', t.soft);
+      r.setProperty('--radius', (t.radius || 14) + 'px');
+      var FAMS = { modern: "'Poppins','Hind Siliguri Fixed By Fahim',sans-serif", poppins: "'Poppins',sans-serif", inter: "'Inter',sans-serif", roboto: "'Roboto',sans-serif", manrope: "'Manrope',sans-serif", 'hind-siliguri': "'Hind Siliguri Fixed By Fahim',sans-serif", 'noto-sans-bengali': "'Noto Sans Bengali',sans-serif", 'baloo-da-2': "'Baloo Da 2',cursive", 'tiro-bangla': "'Tiro Bangla',serif", serif: "'Noto Serif Bengali',serif", 'playfair-display': "'Playfair Display',serif", custom: "'ShopCustom','Hind Siliguri Fixed By Fahim',sans-serif" };
+      var fam = FAMS[t.font || 'modern'] || FAMS.modern;
+      r.setProperty('--head-font', fam); r.setProperty('--body-font', fam);
+      if (t.font === 'custom') {
+        var st = document.createElement('style');
+        st.textContent = "@font-face{font-family:'ShopCustom';src:url('/api/font');font-display:swap}";
+        document.head.appendChild(st);
+      }
+    }
+  } catch (e) {}
+</script>
+</head>
+<body>
+<div id="admGate" style="min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--soft)">
+  <p class="mut" data-i18n="gate_loading">প্যানেল লোড হচ্ছে…</p>
+</div>
+<div class="adm-wrap" id="admApp" hidden>
+  <aside class="adm-side" id="admSide">
+    <a class="logo" href="/admin" id="admShopName"> Admin</a>
+    {MENU.map((g) => g.group ? (
+      <div class="adm-gbox" data-gbox={g.gkey}>
+        <button type="button" class="adm-ghead" data-ghead><span data-i18n={'nav_grp_' + g.gkey}>{g.group}</span><span class="adm-chev" aria-hidden="true">▾</span></button>
+        <div class="adm-gitems">
+          {g.items.map((m) => <a href={m.href} class={active === m.key ? 'on' : ''}><span data-i18n={'nav_' + m.key}>{m.label}</span></a>)}
+        </div>
+      </div>
+    ) : (
+      <>{g.items.map((m) => <a href={m.href} class={active === m.key ? 'on' : ''}><span data-i18n={'nav_' + m.key}>{m.label}</span></a>)}</>
+    ))}
+    <script is:inline>
+      (function () {
+        var store = {};
+        try { store = JSON.parse(localStorage.getItem('adm_gbox') || '{}'); } catch (e) {}
+        document.querySelectorAll('.adm-gbox').forEach(function (box) {
+          var key = box.getAttribute('data-gbox');
+          var open = (key in store) ? !!store[key] : !!box.querySelector('a.on');
+          box.classList.toggle('closed', !open);
+          var head = box.querySelector('[data-ghead]');
+          if (head) head.addEventListener('click', function () {
+            var closed = box.classList.toggle('closed');
+            store[key] = !closed;
+            try { localStorage.setItem('adm_gbox', JSON.stringify(store)); } catch (e) {}
+          });
+        });
+      })();
+    </script>
+    <div class="sp"></div>
+    <div class="adm-foot">
+      <a href="/" target="_blank" rel="noopener"><span data-i18n="view_site">View Site ↗</span></a>
+      <a href="#" id="admLogout"><span data-i18n="logout">Logout</span></a>
+    </div>
+  </aside>
+  <div class="adm-main">
+    <div style="display:flex;align-items:flex-start;gap:12px">
+      <button class="iconbtn burger" id="admBurger" aria-label="মেনু" style="display:none">☰</button>
+      <div style="flex:1">
+        <h1 data-i18n={headingKey}>{heading}</h1>
+        {sub && <p class="adm-sub" data-i18n={subKey}>{sub}</p>}
+      </div>
+      <slot name="topactions" />
+    </div>
+    <slot />
+  </div>
+</div>
+<script is:inline src="/js/admin-i18n.js?v=20" defer></script>
+<script is:inline src="/js/admin.js?v=34" defer></script>
+</body></html>

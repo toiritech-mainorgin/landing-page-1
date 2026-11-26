@@ -1,0 +1,50 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Product Details">
+<style is:global>.floatcart{top:118px;transform:none}</style>
+  <div class="wrap">
+    <div class="pd" id="pdWrap">
+      <div class="pd-gal">
+        <div class="pd-thumbs" id="pdThumbs"></div>
+        <div class="pd-main"><img id="pdImg" src="" alt="Product image"><video id="pdVideo" hidden muted loop playsinline autoplay preload="metadata"></video></div>
+      </div>
+      <div>
+        <p class="pcat" id="pdCat"></p>
+        <h1 id="pdName">Loading product…</h1>
+        <div class="pstars big" id="pdStars">★★★★★ <span>(0)</span></div>
+        <div class="pd-price" id="pdPrice"></div>
+        <p class="sm" id="pdStock"></p>
+        <div id="pdVariants"></div>
+        <div class="pd-qtyrow">
+          <span class="b">Quantity</span>
+          <div class="qty">
+            <button id="qtyMinus" aria-label="Decrease">−</button>
+            <input id="qtyInput" type="text" value="1" inputmode="numeric" aria-label="Quantity">
+            <button id="qtyPlus" aria-label="Increase">+</button>
+          </div>
+        </div>
+        <div class="pd-btns">
+          <button class="btn orange" id="pdAdd" type="button">ADD TO CART</button>
+          <button class="btn darkg" id="pdBuy" type="button">BUY NOW</button>
+          <a class="btn wag" id="pdWa" href="#" target="_blank" rel="noopener">Order On WhatsApp</a>
+          <a class="btn navy" id="pdCall" href="tel:">Call For Order</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="pdtabs">
+      <div class="tabbar">
+        <button class="tabbtn on" type="button" data-tab="desc">Description</button>
+        <button class="tabbtn" type="button" data-tab="rev">Customer Reviews</button>
+      </div>
+      <div class="tabpanel" id="tabDesc"><div class="desc" id="pdDesc"></div></div>
+      <div class="tabpanel" id="tabReviews" hidden></div>
+    </div>
+
+    <section class="blk" style="padding-top:26px">
+      <div class="shead"><div><h2>Related Products</h2></div></div>
+      <div class="pgrid" id="relatedGrid"></div>
+    </section>
+  </div>
+</Base>

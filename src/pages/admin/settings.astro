@@ -1,0 +1,62 @@
+---
+import Admin from '../../layouts/Admin.astro';
+---
+<Admin title="সেটিংস" active="settings" heading="সেটিংস" headingKey="nav_settings" sub="দোকানের তথ্য ও লোগো — পেমেন্টের জন্য Payments পেজে, ডেলিভারির জন্য Delivery পেজে যান" subKey="sub_settings">
+  <div class="card panel">
+    <div class="ph"><h3 data-i18n="settings_shop_h">🏪 দোকানের তথ্য</h3></div>
+    <div class="grid2">
+      <div class="field"><label for="setShopName" data-i18n="label_shop_name">দোকানের নাম</label><input class="inp" id="setShopName"></div>
+      <div class="field"><label for="setPhone" data-i18n="label_phone">ফোন (দেখানোর জন্য)</label><input class="inp" id="setPhone"></div>
+    </div>
+    <div class="field"><label for="setTagline" data-i18n="label_tagline">স্লোগান / এক লাইনের পরিচিতি</label><input class="inp" id="setTagline"></div>
+    <div class="grid2">
+      <div class="field"><label for="setWhatsapp" data-i18n="label_whatsapp">WhatsApp নম্বর (দেশের কোডসহ, যেমন 88017…)</label><input class="inp" id="setWhatsapp"></div>
+      <div class="field"><label for="setMessenger" data-i18n="label_messenger">Messenger Page Username (for the chat button)</label><input class="inp" id="setMessenger" placeholder="e.g. yourpage"></div>
+      <div class="field"><label for="setEmail" data-i18n="label_email">ইমেইল</label><input class="inp" id="setEmail"></div>
+    </div>
+    <div class="field"><label for="setAddress" data-i18n="label_address">ঠিকানা</label><input class="inp" id="setAddress"></div>
+    <div class="field"><label for="setHours">খোলার সময় (ফুটার/যোগাযোগে দেখাবে)</label><input class="inp" id="setHours" placeholder="সকাল ৯টা — রাত ১০টা (সপ্তাহে ৭ দিন)"></div>
+    <div class="field"><label for="setAbout">আমাদের সম্পর্কে (ফুটার ও ইনফো উইন্ডোতে দেখাবে)</label><textarea class="inp" id="setAbout" rows="3"></textarea></div>
+    <div class="grid2">
+      <div class="field"><label for="setFb" data-i18n="label_fb">Facebook পেজের লিংক</label><input class="inp" id="setFb" placeholder="https://facebook.com/…"></div>
+      <div class="field"><label for="setIg" data-i18n="label_ig">Instagram লিংক</label><input class="inp" id="setIg" placeholder="https://instagram.com/…"></div>
+    </div>
+    <div class="field"><label for="setYt" data-i18n="label_yt">YouTube লিংক</label><input class="inp" id="setYt" placeholder="https://youtube.com/…"></div>
+    <div class="grid2">
+      <div class="field"><label for="setFooterQuick" data-i18n="label_footer_quick">ফুটারের শিরোনাম ১ (Quick Links-এর জায়গায়)</label><input class="inp" id="setFooterQuick" placeholder="Quick Links"></div>
+      <div class="field"><label for="setFooterImp" data-i18n="label_footer_imp">ফুটারের শিরোনাম ২ (Important Links-এর জায়গায়)</label><input class="inp" id="setFooterImp" placeholder="Important Links"></div>
+    </div>
+    <p class="sm mut" data-i18n="footer_titles_note">বাংলা বা English — যেকোনো ভাষায় লিখতে পারবেন; খালি রাখলে ডিফল্ট ইংরেজি শিরোনাম দেখাবে।</p>
+    <p class="msg" id="setMsg"></p>
+    <button class="btn big" id="setSave" type="button" style="margin-top:8px" data-i18n="btn_save_all">সব সেভ করুন</button>
+  </div>
+
+  <div class="card panel">
+    <div class="ph"><h3 data-i18n="settings_logo_h">ব্র্যান্ড লোগো</h3></div>
+    <p class="sm mut" data-i18n="logo_help">আপনার ব্র্যান্ডের লোগো আপলোড করুন — ওয়েবসাইটের হেডার ও ফুটারে নামের বদলে এই লোগোটাই দেখাবে।</p>
+    <p class="sm" id="logoState" style="margin-top:8px"></p>
+    <div id="logoPreviewWrap" style="margin:10px 0" hidden><img id="logoPreview" alt="Logo" style="max-height:64px;max-width:240px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px"></div>
+    <div class="field"><label for="logoFile" data-i18n="label_logo_file">লোগো ফাইল (PNG, JPG, SVG বা WebP — যেকোনো সাইজ)</label><input class="inp" id="logoFile" type="file" accept=".png,.jpg,.jpeg,.svg,.webp,.gif"></div>
+    <p class="msg" id="logoMsg"></p>
+    <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
+      <button class="btn" id="logoUpload" type="button" data-i18n="btn_logo_upload">লোগো আপলোড করুন</button>
+      <button class="btn ghost" id="logoRemove" type="button" data-i18n="btn_logo_remove">লোগো সরান</button>
+    </div>
+  </div>
+
+  <div class="card panel">
+    <div class="ph"><h3>Favicon</h3></div>
+    <p class="sm mut">The small icon shown in the browser tab — the SAME icon appears on your storefront and in this admin panel. Upload any image: SVG, PNG, JPG, WebP, GIF or ICO. Transparent (background-removed) images work perfectly — the file is stored exactly as you upload it, nothing is re-drawn. A square image looks best.</p>
+    <p class="sm" id="faviconState" style="margin-top:8px"></p>
+    <div id="faviconPreviewWrap" style="margin:10px 0;display:flex;gap:14px;align-items:flex-end" hidden>
+      <span style="text-align:center"><img id="faviconPreview32" alt="Favicon" style="width:32px;height:32px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:6px;padding:2px"><br><small class="mut">Tab size</small></span>
+      <span style="text-align:center"><img id="faviconPreview64" alt="Favicon large" style="width:64px;height:64px;object-fit:contain;background:#0B3D2E;border:1px solid var(--line);border-radius:8px;padding:4px"><br><small class="mut">On dark</small></span>
+    </div>
+    <div class="field"><label for="faviconFile">Favicon file (SVG, PNG, JPG, WebP, GIF or ICO — any size)</label><input class="inp" id="faviconFile" type="file" accept=".png,.jpg,.jpeg,.svg,.webp,.gif,.ico"></div>
+    <p class="msg" id="faviconMsg"></p>
+    <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
+      <button class="btn" id="faviconUpload" type="button">Upload Favicon</button>
+      <button class="btn ghost" id="faviconRemove" type="button">Remove Favicon</button>
+    </div>
+  </div>
+</Admin>

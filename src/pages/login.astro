@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Sign In">
+  <div class="wrap authwrap">
+    <div class="authhead">
+      <h1>Sign In</h1>
+    </div>
+    <div class="card authcard">
+      <h3>Login With Credentials</h3>
+      <form id="loginForm" style="display:grid;gap:12px" novalidate>
+        <div class="field-ic">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.2" r="3.6"/><path d="M5 20.2c1.2-3.3 3.9-5 7-5s5.8 1.7 7 5"/></svg>
+          <input class="inp" id="liIdent" placeholder="Email or phone number" autocomplete="username">
+        </div>
+        <div class="field-ic">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10" width="15" height="10" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3"/></svg>
+          <input class="inp" id="liPass" type="password" placeholder="Password" autocomplete="current-password">
+          <button type="button" class="eye" id="liEye" data-for="liPass" aria-label="Show password"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
+        </div>
+        <div class="authrow">
+          <label class="authcheck"><input type="checkbox" id="liRemember"> Remember me</label>
+          <a href="/contact">Forgotten password?</a>
+        </div>
+        <p class="msg" id="liMsg" style="margin:0"></p>
+        <button class="btn big" id="liBtn" type="submit" style="width:100%">Sign In</button>
+      </form>
+    </div>
+    <p class="authswitch">Don't have any account? <a href="/register">Register account</a></p>
+  </div>
+</Base>

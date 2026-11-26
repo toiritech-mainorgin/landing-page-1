@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Cart">
+  <div class="wrap" style="padding:36px 18px 60px">
+    <h1 style="font-size:1.8rem;margin-bottom:20px">Your Cart</h1>
+    <div id="cartPageWrap">
+      <div style="overflow-x:auto">
+        <table class="cart">
+          <thead><tr><th>Product</th><th>Price</th><th>Quantity</th><th>Total</th><th></th></tr></thead>
+          <tbody id="cartPageBody"></tbody>
+        </table>
+      </div>
+      <div style="max-width:420px;margin:26px 0 0 auto" class="sumbox">
+        <div class="trow"><span>Subtotal (excluding delivery)</span><span id="cartPageTotal">৳ 0</span></div>
+        <p class="sm mut">Delivery charge will be added at checkout.</p>
+        <a class="btn big" href="/checkout" style="width:100%">Checkout</a>
+        <a class="btn ghost" href="/#products" style="width:100%">Continue Shopping</a>
+      </div>
+    </div>
+    <div id="cartPageEmpty" hidden style="text-align:center;padding:50px 0">
+      <p style="font-size:2.4rem">🛒</p>
+      <h2 style="margin:10px 0">Your cart is empty</h2>
+      <p class="mut" style="margin-bottom:20px">Add your favourite products to start shopping.</p>
+      <a class="btn big" href="/#products">Browse Products</a>
+    </div>
+  </div>
+</Base>

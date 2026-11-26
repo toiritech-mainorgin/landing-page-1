@@ -1,0 +1,19 @@
+name = "landing-page-1"
+main = "worker.ts"
+compatibility_date = "2025-01-01"
+workers_dev = true
+
+# স্ট্যাটিক ফাইল (Astro বিল্ড) — Worker আগে চলবে (সেটআপ/লাইসেন্স গেটের জন্য)
+[assets]
+directory = "dist"
+binding = "ASSETS"
+run_worker_first = true
+html_handling = "drop-trailing-slash"
+
+# Deploy to Cloudflare বাটন এই বাইন্ডিং দেখে ক্রেতার অ্যাকাউন্টে নতুন D1 বানিয়ে
+# আসল database_id বসিয়ে দেবে — এখানে প্লেসহোল্ডার রাখা হয়েছে।
+[[d1_databases]]
+binding = "DB"
+database_name = "landing-page-1-db"
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "migrations"

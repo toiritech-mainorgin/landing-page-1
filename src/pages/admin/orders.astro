@@ -1,0 +1,72 @@
+---
+import Admin from '../../layouts/Admin.astro';
+---
+<Admin title="অর্ডার" active="orders" heading="অর্ডার" headingKey="nav_orders" sub="সব অর্ডার — অবস্থা বদলালে ক্রেতা ট্র্যাকিং পেজে দেখতে পাবেন" subKey="sub_orders">
+  <div class="card panel">
+    <div class="ph"><h3 data-i18n="ord_all">সব অর্ডার</h3><span class="chip2" id="ordCount">—</span></div>
+    <div class="grid2" style="margin-bottom:14px">
+      <div class="field"><label for="ordSearch" data-i18n="ord_search_label">খুঁজুন (নাম, ফোন, অর্ডার নম্বর)</label><input class="inp" id="ordSearch"></div>
+      <div class="field"><label for="ordFilter" data-i18n="th_status">অবস্থা</label>
+        <select class="inp" id="ordFilter">
+          <option value="all" data-i18n="ord_filter_all">সব অবস্থা</option>
+          <option value="New" data-i18n="status_New">New</option>
+          <option value="Confirmed" data-i18n="status_Confirmed">Confirmed</option>
+          <option value="Delivered" data-i18n="status_Delivered">Delivered</option>
+          <option value="Cancelled" data-i18n="status_Cancelled">Cancelled</option>
+          <option value="Returned" data-i18n="status_Returned">Returned</option>
+        </select>
+      </div>
+    </div>
+    <div style="margin-bottom:12px">
+      <button class="btn ghost sm" id="ordPrintSel" type="button" data-i18n="btn_print_selected"> সিলেক্ট করা অর্ডারের ইনভয়েস প্রিন্ট</button>
+    </div>
+    <p class="sm" id="ordMsg" style="margin-bottom:10px"></p>
+    <div style="overflow-x:auto">
+      <table class="resp">
+        <thead><tr><th data-i18n="th_order">অর্ডার</th><th data-i18n="th_customer">ক্রেতা</th><th data-i18n="th_products">পণ্য</th><th data-i18n="th_total">মোট</th><th data-i18n="th_payment">পেমেন্ট</th><th data-i18n="th_status">অবস্থা</th><th data-i18n="th_action">অ্যাকশন</th></tr></thead>
+        <tbody id="ordBody"></tbody>
+      </table>
+    </div>
+    <p class="mut" id="ordEmpty" hidden data-i18n="ord_empty">কোনো অর্ডার মিললো না।</p>
+  </div>
+
+
+  <div class="card panel" data-dio="orders" style="margin-top:20px">
+    <div class="ph"><h3>Data Export / Import</h3></div>
+    <p class="sm mut" style="margin-bottom:12px">Backup or restore orders as CSV. Orders are matched by order number, so importing the same file twice adds nothing twice. Restored (imported) orders never change product stock &mdash; their stock effect already happened on the original site.</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end">
+      <div class="field" style="margin:0"><label>From date</label><input class="inp dio-from" type="date"></div>
+      <div class="field" style="margin:0"><label>To date</label><input class="inp dio-to" type="date"></div>
+      <button class="btn ghost sm dio-export" type="button">&#11015; Export CSV</button>
+    </div>
+    <p class="sm mut" style="margin:8px 0 0">Leave the dates empty to export everything. Nothing is ever deleted automatically.</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px">
+      <input type="file" class="dio-file" accept=".csv,text/csv">
+      <button class="btn sm dio-import" type="button">&#11014; Import CSV</button>
+    </div>
+    <p class="msg dio-msg" style="margin-top:8px"></p>
+  </div>
+  <div id="courierModal" hidden style="position:fixed;inset:0;background:rgba(10,20,15,.5);z-index:300;align-items:center;justify-content:center;padding:16px">
+    <div class="card panel" style="max-width:440px;width:100%;max-height:90vh;overflow:auto;margin:0">
+      <div class="ph"><h3 data-i18n="courier_modal_h"> কুরিয়ারে পাঠান</h3></div>
+      <p class="sm" id="cmOrderInfo" style="margin-bottom:12px"></p>
+      <div id="cmForm">
+        <div class="field"><label for="cmCourier" data-i18n="label_courier">কুরিয়ার</label>
+          <select class="inp" id="cmCourier">
+            <option value="pathao">Pathao</option>
+            <option value="steadfast">Steadfast</option>
+          </select>
+        </div>
+        <div class="field" id="cmWeightWrap"><label for="cmWeight" data-i18n="label_weight">ওজন (কেজি) — শুধু Pathao-র জন্য</label><input class="inp" id="cmWeight" type="number" step="0.1" min="0.5" max="10" value="0.5"></div>
+      </div>
+      <p class="sm" id="cmSentInfo" style="margin-bottom:10px"></p>
+      <p class="msg" id="cmMsg"></p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:6px">
+        <button class="btn" id="cmSend" type="button" data-i18n="btn_courier_send">পার্সেল বুক করুন</button>
+        <button class="btn ghost" id="cmStatus" type="button" data-i18n="btn_courier_status">স্ট্যাটাস আপডেট করুন</button>
+        <button class="btn ghost" id="cmClose" type="button" data-i18n="btn_close">বন্ধ করুন</button>
+      </div>
+    </div>
+  </div>
+
+</Admin>

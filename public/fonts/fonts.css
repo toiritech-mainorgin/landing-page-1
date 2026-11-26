@@ -1,0 +1,33 @@
+/* Hind Siliguri Fixed By Fahim — self-hosted webfont (OFL 1.1; license: /fonts/hind-siliguri-fixed/OFL.txt)
+   Fixed edition by Fahim Al Sifat — corrects the broken Bengali digit '১' glyph
+   in the Regular/Medium/SemiBold weights of the original Hind Siliguri.
+   This file is the single @font-face source for the whole template
+   (storefront, admin, setup, login and invoice pages all link it). */
+@font-face {
+  font-family: 'Hind Siliguri Fixed By Fahim';
+  src: url('/fonts/hind-siliguri-fixed/hind-siliguri-fixed-400.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Hind Siliguri Fixed By Fahim';
+  src: url('/fonts/hind-siliguri-fixed/hind-siliguri-fixed-500.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Hind Siliguri Fixed By Fahim';
+  src: url('/fonts/hind-siliguri-fixed/hind-siliguri-fixed-600.ttf') format('truetype');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Hind Siliguri Fixed By Fahim';
+  src: url('/fonts/hind-siliguri-fixed/hind-siliguri-fixed-700.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}

@@ -1,0 +1,122 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Checkout">
+  <div class="wrap" style="padding:30px 18px 60px;max-width:1120px">
+    <h1 class="co-title">Checkout</h1>
+    <p class="co-crumb">Home &nbsp;/&nbsp; Checkout</p>
+
+    <div id="coForm" class="co-grid">
+      <div style="display:grid;gap:20px;align-content:start">
+        <div class="card co-card">
+          <h3 class="co-h">Order review</h3>
+          <div id="coItems"></div>
+        </div>
+        <div class="card co-card">
+          <h3 class="co-h">Shipping Address</h3>
+          <div class="field"><label for="coName">Full Name *</label><input class="inp" id="coName" placeholder="Your full name"></div>
+          <div class="field"><label for="coPhone">Contact Number *</label>
+            <div class="phonewrap"><span class="pfx">+880</span><input class="inp" id="coPhone" placeholder="01XXXXXXXXX" inputmode="tel"></div>
+          </div>
+          <div class="field"><label for="coEmail">Email (Optional)</label><input class="inp" id="coEmail" type="email" placeholder="example@gmail.com"></div>
+          <div class="grid2">
+            <div class="field"><label for="coDistrictBtn">District *</label>
+              <div class="acombo" id="coDistrictBox">
+                <input type="hidden" id="coDistrict" value="">
+                <button type="button" class="acombo-btn" id="coDistrictBtn" aria-haspopup="listbox" aria-expanded="false"><span class="acombo-txt is-ph">Select District</span><span class="acombo-chev">▾</span></button>
+                <div class="acombo-drop" hidden>
+                  <div class="acombo-search"><input type="text" class="acombo-q" placeholder="Type to search district" autocomplete="off"></div>
+                  <ul class="acombo-list" role="listbox"></ul>
+                </div>
+              </div>
+            </div>
+            <div class="field"><label for="coThanaBtn">Thana *</label>
+              <div class="acombo" id="coThanaBox">
+                <input type="hidden" id="coThana" value="">
+                <button type="button" class="acombo-btn" id="coThanaBtn" aria-haspopup="listbox" aria-expanded="false" disabled><span class="acombo-txt is-ph">Select Thana</span><span class="acombo-chev">▾</span></button>
+                <div class="acombo-drop" hidden>
+                  <div class="acombo-search"><input type="text" class="acombo-q" placeholder="Type to search thana" autocomplete="off"></div>
+                  <ul class="acombo-list" role="listbox"></ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="field"><label for="coAddress">Full Address *</label><textarea class="inp" id="coAddress" rows="3" placeholder="House / building / street / area"></textarea></div>
+          <div class="field"><label for="coNote">Order Note (Optional)</label><textarea class="inp" id="coNote" rows="2" maxlength="90" placeholder="Anything we should know about your order?"></textarea><small class="mut" id="noteCount" style="display:block;text-align:right;margin-top:4px">0/90</small></div>
+</div>
+      </div>
+
+      <div style="display:grid;gap:20px;align-content:start">
+        <div class="card co-card">
+          <h3 class="co-h">Payment method</h3>
+          <div class="payopts">
+            <label class="payopt on" data-method="cod">
+              <input type="radio" name="paym" value="cod" checked>
+              <img class="pm-logo" src="/img/pay/cash.svg" alt="">
+              <b>Cash On Delivery</b>
+            </label>
+            <label class="payopt" data-method="bkash">
+              <input type="radio" name="paym" value="bkash">
+              <img class="pm-logo" src="/img/pay/bkash.svg" alt="Bkash">
+              <b id="bkashOptName">Bkash</b>
+            </label>
+            <label class="payopt" data-method="nagad">
+              <input type="radio" name="paym" value="nagad">
+              <img class="pm-logo" src="/img/pay/nagad.svg" alt="Nagad">
+              <b id="nagadOptName">Nagad</b>
+            </label>
+          </div>
+          <div class="payfields" id="payFields" hidden>
+            <div class="card" style="background:var(--soft);border:none;padding:16px">
+              <p class="sm"><b>Send Money</b> to this number: <b class="mono" id="payNumber">—</b>
+                <button type="button" class="btn ghost sm" id="copyNumBtn" style="margin-left:8px">Copy</button></p>
+              <p class="sm mut" style="margin-top:6px">⚠️ We never ask for your PIN or OTP.</p>
+            </div>
+            <div class="field"><label for="coSender">Number you sent from *</label><input class="inp" id="coSender" placeholder="01XXXXXXXXX" inputmode="tel"></div>
+            <div class="field"><label for="coTrx">Transaction ID (TrxID) *</label><input class="inp mono" id="coTrx" placeholder="e.g. 9HX7K2LM1P"></div>
+          </div>
+        </div>
+
+        <div class="sumbox co-card">
+          <div class="field" style="margin-bottom:12px"><label for="coCoupon">Coupon Code (if any)</label>
+            <div style="display:flex;gap:8px"><input class="inp" id="coCoupon" placeholder="Enter code" style="flex:1;text-transform:uppercase"><button type="button" class="btn ghost" id="couponApply">Apply</button></div>
+            <p class="msg" id="couponMsg"></p>
+          </div>
+          <div class="trow"><span>Sub total</span><span id="coSubtotal">৳ 0.00</span></div>
+          <div class="trow" id="coDiscRow" hidden><span>Coupon discount</span><span id="coDiscount" style="color:var(--save);font-weight:700">—</span></div>
+          <div class="trow"><span id="coDelLabel">Delivery cost (Inside Dhaka)</span><span id="coDelivery">—</span></div>
+          <div class="trow" style="font-size:1.15rem;border-top:1px solid var(--line);padding-top:10px"><span>Total</span><span id="coTotal">৳ 0.00</span></div>
+          <label class="checkline" style="margin-top:6px"><input type="checkbox" id="coTerms"> I have read and agree to the <a href="/policy?slug=terms" target="_blank" rel="noopener" style="text-decoration:underline">order terms</a></label>
+          <button class="btn big" id="coSubmit" type="button" style="width:100%">PLACE ORDER</button>
+          <p class="msg" id="coMsg"></p>
+          <p class="sm mut" style="text-align:center">Our team may call to confirm your order if needed.</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="coEmpty" hidden style="text-align:center;padding:50px 0">
+      <p style="font-size:3rem">🛒</p>
+      <h2 style="margin:12px 0">Your cart is empty</h2>
+      <p class="mut" style="margin:0 auto 24px;max-width:30em">Add some products to your cart before checking out.</p>
+      <a class="btn big" href="/">Start Shopping</a>
+    </div>
+
+    <div id="coSuccess" hidden style="text-align:center;padding:50px 0">
+      <p style="font-size:3rem">✅</p>
+      <h2 style="margin:12px 0">Order placed successfully!</h2>
+      <p>Your order number: <b class="mono" id="okOrderNo"></b></p>
+      <p class="mut" style="margin:10px auto 24px;max-width:30em">Thank you! We will call you shortly to confirm the order. You can check your order status anytime with your order number and phone number.</p>
+      <p id="okPayNote" hidden style="margin:-8px auto 24px;max-width:30em;color:#B03A3A"></p>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+        <a class="btn big" href="/track">Track Your Order</a>
+        <a class="btn ghost big" href="/">Continue Shopping</a>
+      </div>
+    </div>
+  </div>
+  <style>
+    .co-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:22px;align-items:start}
+    @media(max-width:760px){ .co-grid{grid-template-columns:1fr} }
+  </style>
+  <script is:inline src="/js/bd-areas.js?v=1"></script>
+</Base>

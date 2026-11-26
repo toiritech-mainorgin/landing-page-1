@@ -1,0 +1,133 @@
+---
+// Invoice print page — /admin/invoice?ids=1,2,3 (admin login required, verified via API)
+// One fixed template: shop name, logo and theme colours come automatically from the shop's settings.
+// A4-optimised: one order = one A4 page, nothing spills onto a second page.
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Invoice Print</title>
+<link rel="stylesheet" href="/fonts/fonts.css">
+<style is:global>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Hind Siliguri Fixed By Fahim', 'Poppins', system-ui, sans-serif; background: #ECECEC; color: #141414; }
+  .bar { max-width: 800px; margin: 14px auto; display: flex; gap: 10px; align-items: center; padding: 0 10px; }
+  .bar button { background: #0A2F2A; color: #fff; border: none; padding: 10px 22px; border-radius: 8px; font-size: 1rem; cursor: pointer; font-family: inherit; }
+  .bar span { color: #555; font-size: .9rem; }
+  .invoice { background: #fff; max-width: 800px; margin: 0 auto 18px; padding: 26px 28px 22px; box-shadow: 0 2px 14px rgba(0,0,0,.08); }
+  .invoice, .invoice * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  @page { size: A4; margin: 10mm; }
+  @media print {
+    body { background: #fff; }
+    .no-print { display: none !important; }
+    .invoice { max-width: none; width: 100%; margin: 0; padding: 0; box-shadow: none; page-break-after: always; page-break-inside: avoid; }
+    .invoice:last-child { page-break-after: auto; }
+  }
+</style>
+</head>
+<body>
+<div class="bar no-print">
+  <button id="printBtn" type="button">🖨️ Print</button>
+  <span id="hint">One order per A4 page — the design uses your shop name, logo and theme colours automatically.</span>
+</div>
+<div id="wrap"><p style="text-align:center;padding:40px" id="loading">Loading…</p></div>
+
+<script>
+  function esc(s) { return String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+  function taka(n) { return '৳ ' + Number(n || 0).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  async function getJson(url) { const r = await fetch(url, { credentials: 'same-origin', cache: 'no-store' }); return r.json().catch(() => ({})); }
+
+  function varText(i) {
+    if (i.vars && typeof i.vars === 'object' && Object.keys(i.vars).length) {
+      return Object.keys(i.vars).map((k) => k + ': ' + i.vars[k]).join(' / ');
+    }
+    return [i.size, i.color].filter(Boolean).join(' / ');
+  }
+  function payLabel(o) {
+    if (o.paymentMethod === 'bkash') return 'Bkash';
+    if (o.paymentMethod === 'nagad') return 'Nagad';
+    return 'Cash On Delivery';
+  }
+  function payStatus(o) {
+    const st = o.paymentStatus || o.payment_status || '';
+    if (st === 'Paid') return 'PAID' + (o.trxId ? ' · TrxID: ' + o.trxId : '');
+    if (o.paymentMethod === 'cod') return 'Pay ' + taka(o.total) + ' on delivery';
+    return 'Payment pending' + (o.trxId ? ' · TrxID: ' + o.trxId : '');
+  }
+
+  function buildInvoice(o, shop, theme) {
+    const brand = theme.brand || '#F58220';
+    const dark = theme.dark || '#0A2F2A';
+    const rows = (o.items || []).map((i, idx) =>
+      '<tr style="background:' + (idx % 2 ? '#FAFAF7' : '#fff') + '">' +
+      '<td style="padding:8px 10px;border-bottom:1px solid #EDEBE6">' + esc(i.name) + (varText(i) ? ' <span style="color:#888;font-size:.85em">(' + esc(varText(i)) + ')</span>' : '') + '</td>' +
+      '<td style="padding:8px 10px;border-bottom:1px solid #EDEBE6;text-align:center">' + esc(i.qty) + '</td>' +
+      '<td style="padding:8px 10px;border-bottom:1px solid #EDEBE6;text-align:right">' + taka(i.price) + '</td>' +
+      '<td style="padding:8px 10px;border-bottom:1px solid #EDEBE6;text-align:right;font-weight:600">' + taka((i.price || 0) * (i.qty || 0)) + '</td></tr>').join('');
+    const contactBits = [shop.address, shop.phone_display ? 'Phone: ' + shop.phone_display : '', shop.email].filter(Boolean).map(esc).join(' · ');
+    return '' +
+    '<div style="background:' + dark + ';color:#fff;border-radius:10px;padding:18px 22px;display:flex;justify-content:space-between;align-items:center;gap:16px">' +
+      '<div style="display:flex;align-items:center;gap:14px;min-width:0">' +
+        '<img src="/api/logo" alt="" onerror="this.remove()" style="max-height:52px;max-width:120px;background:#fff;border-radius:8px;padding:4px;object-fit:contain">' +
+        '<div><div style="font-size:1.55rem;font-weight:800;line-height:1.15">' + esc(shop.shop_name || 'Your Brand') + '</div>' +
+        (shop.tagline ? '<div style="opacity:.85;font-size:.82rem;letter-spacing:.04em">' + esc(shop.tagline) + '</div>' : '') + '</div>' +
+      '</div>' +
+      '<div style="text-align:right;flex:none"><div style="font-size:1.3rem;font-weight:800;letter-spacing:.14em">INVOICE</div>' +
+      '<div style="opacity:.9;font-size:.88rem">No: <b>' + esc(o.orderNo) + '</b><br>Date: ' + esc(String(o.createdAt || '').slice(0, 10)) + '</div></div>' +
+    '</div>' +
+    '<div style="height:4px;background:' + brand + ';border-radius:2px;margin:10px 0 16px"></div>' +
+    '<div style="display:flex;gap:14px;flex-wrap:wrap;margin-bottom:16px">' +
+      '<div style="flex:1;min-width:220px;background:#FAFAF7;border:1px solid #EDEBE6;border-radius:10px;padding:12px 14px">' +
+        '<div style="font-size:.72rem;font-weight:700;letter-spacing:.1em;color:#888;margin-bottom:5px">BILL TO</div>' +
+        '<div style="font-weight:700">' + esc(o.name) + '</div>' +
+        '<div style="font-size:.92rem;color:#333">Phone: ' + esc(o.phone) + '<br>' + esc(o.address) + '</div></div>' +
+      '<div style="flex:1;min-width:220px;background:#FAFAF7;border:1px solid #EDEBE6;border-radius:10px;padding:12px 14px">' +
+        '<div style="font-size:.72rem;font-weight:700;letter-spacing:.1em;color:#888;margin-bottom:5px">PAYMENT</div>' +
+        '<div style="font-weight:700">' + esc(payLabel(o)) + '</div>' +
+        '<div style="font-size:.92rem;color:#333">' + esc(payStatus(o)) + '<br>Order status: ' + esc(o.status || 'New') + '</div></div>' +
+    '</div>' +
+    '<table style="width:100%;border-collapse:collapse;font-size:.95rem"><thead><tr style="background:' + dark + ';color:#fff">' +
+      '<th style="text-align:left;padding:9px 10px">Product</th><th style="padding:9px 10px">Qty</th>' +
+      '<th style="text-align:right;padding:9px 10px">Price</th><th style="text-align:right;padding:9px 10px">Total</th></tr></thead>' +
+      '<tbody>' + rows + '</tbody></table>' +
+    '<div style="display:flex;justify-content:flex-end;margin-top:12px"><table style="border-collapse:collapse;font-size:.95rem;min-width:250px"><tbody>' +
+      '<tr><td style="text-align:right;padding:3px 10px;color:#555">Subtotal</td><td style="text-align:right;padding:3px 4px">' + taka(o.subtotal) + '</td></tr>' +
+      (o.discount ? '<tr><td style="text-align:right;padding:3px 10px;color:#2E7D32">Coupon Discount</td><td style="text-align:right;padding:3px 4px;color:#2E7D32">−' + taka(o.discount) + '</td></tr>' : '') +
+      '<tr><td style="text-align:right;padding:3px 10px;color:#555">Delivery Charge</td><td style="text-align:right;padding:3px 4px">' + taka(o.delivery || 0) + '</td></tr>' +
+      '<tr><td colspan="2" style="text-align:right;padding:8px 4px 0"><span style="display:inline-block;background:' + brand + ';color:#fff;font-weight:800;font-size:1.02rem;padding:7px 14px;border-radius:8px">Grand Total&nbsp;&nbsp;' + taka(o.total) + '</span></td></tr>' +
+      '</tbody></table></div>' +
+    (o.note ? '<div style="margin-top:14px;font-size:.9rem;color:#444"><b>Customer note:</b> ' + esc(o.note) + '</div>' : '') +
+    '<div style="margin-top:20px;border-top:1px dashed #C9C9C9;padding-top:10px;text-align:center;font-size:.85rem;color:#666">' +
+      '<div style="font-weight:700;color:#333;font-size:.95rem">Thank you for shopping with ' + esc(shop.shop_name || 'us') + '!</div>' +
+      (contactBits ? '<div style="margin-top:3px">' + contactBits + '</div>' : '') +
+    '</div>';
+  }
+
+  (async function () {
+    const ids = (new URLSearchParams(location.search).get('ids') || '').split(',').map((x) => parseInt(x, 10)).filter(Boolean);
+    const wrap = document.getElementById('wrap');
+    const [ordersRes, settingsRes] = await Promise.all([
+      getJson('/api/admin/orders'), getJson('/api/admin/settings'),
+    ]);
+    if (!ordersRes.ok) {
+      wrap.innerHTML = '<p style="text-align:center;padding:40px">Your login session has expired — log in to the admin panel first, then try again.</p>';
+      return;
+    }
+    const shop = settingsRes.settings || {};
+    let theme = {};
+    try { theme = JSON.parse(shop.theme || '{}'); } catch (e) {}
+    const wanted = ids.length ? (ordersRes.orders || []).filter((o) => ids.includes(o.id)) : (ordersRes.orders || []);
+    if (!wanted.length) {
+      wrap.innerHTML = '<p style="text-align:center;padding:40px">No orders found.</p>';
+      return;
+    }
+    wanted.sort((a, b) => ids.indexOf(a.id) - ids.indexOf(b.id));
+    wrap.innerHTML = wanted.map((o) => '<div class="invoice">' + buildInvoice(o, shop, theme) + '</div>').join('');
+    document.getElementById('printBtn').addEventListener('click', () => window.print());
+    setTimeout(() => window.print(), 600);
+  })();
+</script>
+</body>
+</html>

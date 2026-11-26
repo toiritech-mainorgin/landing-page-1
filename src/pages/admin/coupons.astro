@@ -1,0 +1,25 @@
+---
+import Admin from '../../layouts/Admin.astro';
+---
+<Admin title="Coupons" active="coupons" heading="Coupons" headingKey="nav_coupons" sub="Discount codes customers can use at checkout — percent or fixed amount, with optional expiry">
+  <div class="card panel">
+    <div class="ph"><h3>All coupons</h3></div>
+    <div id="cpList"><p class="mut">Loading…</p></div>
+  </div>
+
+  <div class="card panel" style="margin-top:18px">
+    <div class="ph"><h3>Create a coupon</h3></div>
+    <div class="grid2">
+      <div class="field"><label for="cpCode">Coupon Code</label><input class="inp" id="cpCode" placeholder="e.g. EID26" style="text-transform:uppercase"></div>
+      <div class="field"><label for="cpType">Discount Type</label>
+        <select class="inp" id="cpType"><option value="percent">Percent (%)</option><option value="fixed">Fixed amount (৳)</option></select>
+      </div>
+    </div>
+    <div class="grid2">
+      <div class="field"><label for="cpValue">Discount Value</label><input class="inp" id="cpValue" type="number" min="1" placeholder="e.g. 10"></div>
+      <div class="field"><label for="cpExpires">Expiry Date (optional)</label><input class="inp" id="cpExpires" type="date"></div>
+    </div>
+    <p class="msg" id="cpMsg"></p>
+    <button class="btn big" id="cpAdd" type="button" style="margin-top:8px">Create coupon</button>
+  </div>
+</Admin>

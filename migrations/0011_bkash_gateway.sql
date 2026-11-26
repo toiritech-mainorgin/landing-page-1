@@ -1,0 +1,2 @@
+ALTER TABLE orders ADD COLUMN payment_id TEXT NOT NULL DEFAULT '';
+ALTER TABLE orders ADD COLUMN payment_status TEXT NOT NULL DEFAULT 'Unpaid';

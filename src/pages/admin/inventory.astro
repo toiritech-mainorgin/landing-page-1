@@ -1,0 +1,105 @@
+---
+import Admin from '../../layouts/Admin.astro';
+---
+<Admin title="Inventory" active="inventory" heading="Inventory" headingKey="nav_inventory" sub="Every product in one place — add with photo, edit full details, delete, and keep stock up to date">
+  <button class="btn sm" slot="topactions" id="pfNewTop" type="button" data-i18n="prod_new">+ নতুন পণ্য</button>
+  <div id="pfBackdrop" class="adm-backdrop" hidden></div>
+  <div style="display:grid;grid-template-columns:1.1fr 1fr;gap:20px;align-items:start" class="adm-2col">
+    <div class="card panel" id="pfListPanel">
+      <div class="ph"><h3 data-i18n="prod_all">সব পণ্য</h3><span class="chip2" id="pfCount">—</span></div>
+      <div style="display:flex;gap:8px;margin-bottom:12px">
+        <input class="inp" id="pfSearch" placeholder="Search products…" style="flex:1;min-width:0">
+      </div>
+      <div id="pfList" style="display:grid;gap:12px"></div>
+    </div>
+    <div class="card panel adm-sheet" id="pfFormPanel">
+      <div class="ph"><h3 id="pfFormTitle" data-i18n="prod_form_new">নতুন পণ্য</h3><span class="chip2" id="pfFormChip" hidden></span><button class="adm-sheet-close" id="pfClose" type="button" aria-label="Close">✕</button></div>
+      <div class="field"><label for="pfName" data-i18n="label_name">পণ্যের নাম *</label><input class="inp" id="pfName"></div>
+      <div class="field"><label for="pfId" data-i18n="label_id">আইডি (ইংরেজি, খালি রাখলে অটো)</label><input class="inp mono" id="pfId" placeholder="যেমন: patali"></div>
+      <div class="grid2 pf-price-row">
+        <div class="field"><label for="pfPrice" data-i18n="label_price">দাম (৳) *</label>
+          <div style="display:flex;gap:8px">
+            <input class="inp" id="pfPrice" type="number" min="1" style="flex:1;min-width:0">
+            <select class="inp" id="pfUnit" style="width:128px;flex:none" aria-label="দামের একক">
+              <option value="piece">পিস</option>
+              <option value="kg">কেজি</option>
+              <option value="custom">কাস্টম…</option>
+            </select>
+          </div>
+          <p class="sm mut" id="pfUnitHint" style="margin-top:5px" hidden></p>
+        </div>
+        <div class="field"><label for="pfOld" data-i18n="label_old_price">আগের দাম (ছাড় দেখাতে, ঐচ্ছিক)</label><input class="inp" id="pfOld" type="number" min="0"></div>
+      </div>
+      <div class="field" id="pfUnitCustomWrap" hidden><label for="pfUnitCustom">কাস্টম একক (যেমন: কৌটা, বোতল, লিটার, প্যাকেট)</label><input class="inp" id="pfUnitCustom" placeholder="যেমন: কৌটা"></div>
+      <div class="field"><label for="pfStock" data-i18n="label_stock">স্টক</label><input class="inp" id="pfStock" type="number" min="0" value="99"></div>
+      <div class="field"><label>Product Variants</label>
+        <div id="pfVariants" style="display:grid;gap:10px"></div>
+        <button class="btn ghost sm" id="pfVarAdd" type="button" style="margin-top:8px">+ Add Variant</button>
+        <p class="sm mut" style="margin-top:6px">ভেরিয়েন্টের নাম নিজে লিখুন (যেমন: Size, Color, Pack) আর তার অপশনগুলো কমা দিয়ে লিখুন (যেমন: S, M, L, XL)। কাস্টমার প্রোডাক্ট পেজে এগুলো থেকে বেছে নেবে।</p>
+      </div>
+      <div class="field"><label for="pfDesc" data-i18n="label_desc">বিবরণ</label><textarea class="inp" id="pfDesc" rows="4"></textarea></div>
+      <div class="field"><label for="pfDetails">বিস্তারিত পয়েন্ট (প্রতি লাইনে একটা — কুইক-ভিউতে ✓ দিয়ে দেখাবে)</label><textarea class="inp" id="pfDetails" rows="4" placeholder="খাঁটি খেজুরের রস থেকে তৈরি&#10;কোনো ভেজাল বা চিনি মেশানো নয়"></textarea></div>
+      <div class="field"><label>Product Creative</label>
+        <div class="pf-creative" id="pfCreative"></div>
+        <input type="file" id="pfImgFile" accept="image/*" hidden>
+        <input type="file" id="pfVideoFile" accept="video/mp4,video/webm" hidden>
+        <input type="checkbox" id="pfVideoRemove" hidden>
+      </div>
+      <label class="checkline"><input type="checkbox" id="pfActive" checked> <span data-i18n="check_active_show">সক্রিয় (সাইটে দেখাবে)</span></label>
+      <p class="msg" id="pfMsg"></p>
+      <div style="display:flex;gap:10px;margin-top:12px">
+        <button class="btn" id="pfSave" type="button" data-i18n="btn_save">সেভ করুন</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card panel" style="margin-top:20px">
+    <div class="ph"><h3>Quick Stock Update</h3></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px">
+      <input class="inp" id="invSearch" placeholder="Search products…" style="flex:1;min-width:200px">
+      <span class="sm mut" id="invCount" style="align-self:center"></span>
+    </div>
+    <div style="overflow-x:auto">
+      <table class="resp" style="width:100%">
+        <thead><tr><th>Product</th><th>Price</th><th>Stock</th><th></th></tr></thead>
+        <tbody id="invBody"><tr><td colspan="4" class="mut">Loading…</td></tr></tbody>
+      </table>
+    </div>
+    <p class="msg" id="invMsg"></p>
+  </div>
+
+  <div class="card panel" data-dio="products" style="margin-top:20px">
+    <div class="ph"><h3>Data Export / Import</h3></div>
+    <p class="sm mut" style="margin-bottom:12px">Backup or restore the full product catalog as CSV &mdash; product data only, images are not included, so restored products start without images. Products are matched by ID, so importing the same file twice adds nothing twice.</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end">
+      <div class="field" style="margin:0"><label>From date</label><input class="inp dio-from" type="date"></div>
+      <div class="field" style="margin:0"><label>To date</label><input class="inp dio-to" type="date"></div>
+      <button class="btn ghost sm dio-export" type="button">&#11015; Export CSV</button>
+    </div>
+    <p class="sm mut" style="margin:8px 0 0">Leave the dates empty to export everything. Nothing is ever deleted automatically.</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px">
+      <input type="file" class="dio-file" accept=".csv,text/csv">
+      <button class="btn sm dio-import" type="button">&#11014; Import CSV</button>
+    </div>
+    <p class="msg dio-msg" style="margin-top:8px"></p>
+  </div>
+  <style is:global>
+    @media(max-width:900px){.adm-2col{grid-template-columns:minmax(0,1fr) !important}}
+    .grid2.pf-price-row{grid-template-columns:minmax(0,1fr) auto}
+    .grid2.pf-price-row .field label{white-space:nowrap}
+    @media(max-width:960px){.grid2.pf-price-row{grid-template-columns:1fr}.grid2.pf-price-row .field label{white-space:normal}}
+    .pf-creative{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+    .cbox{position:relative;border:1.5px dashed #C9CFC9;border-radius:10px;aspect-ratio:1/1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;cursor:pointer;background:#FBFCFB;text-align:center;padding:4px;overflow:hidden}
+    .cbox:hover{border-color:var(--brand)}
+    .cbox.filled{border-style:solid;border-color:var(--line);padding:0;background:#0A2F2A}
+    .cbox img,.cbox video{width:100%;height:100%;object-fit:cover;display:block}
+    .cbox .plus{font-size:2rem;line-height:1;color:var(--brand);font-weight:700}
+    .cbox .clab{font-size:.62rem;line-height:1.25;color:#40534A;font-weight:700}
+    .cbox .copt{font-size:.58rem;line-height:1.2;color:#5C6B62;font-weight:600}
+    .cbox .cmax{font-size:.53rem;line-height:1.2;color:#97A29A}
+    .cbox .ctag{position:absolute;top:3px;left:3px;background:#0A2F2A;color:#fff;font-size:.53rem;font-weight:700;padding:1px 5px;border-radius:20px;z-index:2}
+    .cbox .cnum{position:absolute;bottom:3px;left:3px;background:rgba(10,47,42,.75);color:#fff;font-size:.53rem;font-weight:700;padding:1px 5px;border-radius:20px;z-index:2}
+    .cbox .crm{position:absolute;top:2px;right:2px;width:20px;height:20px;border-radius:50%;border:none;background:#B03A3A;color:#fff;line-height:1;font-size:.8rem;cursor:pointer;z-index:3;display:flex;align-items:center;justify-content:center;padding:0}
+    .pf-vgroup{border:1px solid var(--line);border-radius:var(--radius);padding:10px 12px}
+  </style>
+</Admin>

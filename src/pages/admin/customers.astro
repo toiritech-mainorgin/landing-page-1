@@ -1,0 +1,34 @@
+---
+import Admin from '../../layouts/Admin.astro';
+---
+<Admin title="কাস্টমার" active="customers" heading="কাস্টমার" headingKey="nav_customers" sub="Registered customers and guest buyers, matched with their orders by phone number" subKey="sub_customers">
+  <div class="card panel">
+    <div class="ph"><h3 data-i18n="cust_all">সব কাস্টমার</h3><span class="chip2" id="custCount">—</span></div>
+    <div style="display:flex;gap:8px;margin-bottom:12px">
+      <input class="inp" id="custSearch" placeholder="Search by name, phone or email…" style="flex:1;min-width:0">
+      <button class="btn ghost sm" id="custCsv" type="button" style="align-self:center">⬇ CSV</button>
+    </div>
+    <p class="sm mut" style="margin-bottom:10px">Click a customer row to see their recent orders.</p>
+    <table class="resp">
+      <thead><tr><th>Customer</th><th>Phone</th><th>Email</th><th>Joined</th><th>Orders</th><th>Total Spent</th></tr></thead>
+      <tbody id="custBody"></tbody>
+    </table>
+    <p class="mut" id="custEmpty" hidden>No customers yet. Registered accounts and guest buyers will appear here.</p>
+  </div>
+
+  <div class="card panel" data-dio="customers" style="margin-top:20px">
+    <div class="ph"><h3>Data Export / Import</h3></div>
+    <p class="sm mut" style="margin-bottom:12px">Backup or restore registered customers as CSV. Password hashes are included in the file, so customer logins keep working after a restore. Existing customers (same phone number) are skipped on import.</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end">
+      <div class="field" style="margin:0"><label>From date</label><input class="inp dio-from" type="date"></div>
+      <div class="field" style="margin:0"><label>To date</label><input class="inp dio-to" type="date"></div>
+      <button class="btn ghost sm dio-export" type="button">&#11015; Export CSV</button>
+    </div>
+    <p class="sm mut" style="margin:8px 0 0">Leave the dates empty to export everything. Nothing is ever deleted automatically.</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px">
+      <input type="file" class="dio-file" accept=".csv,text/csv">
+      <button class="btn sm dio-import" type="button">&#11014; Import CSV</button>
+    </div>
+    <p class="msg dio-msg" style="margin-top:8px"></p>
+  </div>
+</Admin>

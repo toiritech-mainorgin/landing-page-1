@@ -1,0 +1,124 @@
+---
+import '../styles/global.css';
+---
+<!DOCTYPE html><html lang="bn"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>First Setup — Your Shop</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/css/gur-theme.css?v=2">
+</head>
+<body>
+<div class="setupwrap">
+  <div class="setupcard">
+    <p style="font-size:2rem">🛍️</p>
+    <h1>Set Up Your Shop</h1>
+    <p class="mut">You only need to do this once — activate your license and create your admin account.</p>
+    <div class="steps"><i class="on"></i><i class="on"></i><i></i></div>
+
+    <div id="setupForm">
+      <div class="field"><label for="suShop">Shop Name *</label><input class="inp" id="suShop" placeholder="e.g. Rafik Fashion House"></div>
+      <div class="field"><label for="suUser">Admin Username *</label><input class="inp" id="suUser" placeholder="e.g. admin" autocomplete="username"></div>
+      <div class="field"><label for="suPass">Admin Password * (at least 8 characters)</label>
+        <div style="display:flex;gap:8px">
+          <input class="inp" id="suPass" type="password" placeholder="Enter a strong password" autocomplete="new-password">
+          <button class="btn ghost sm" type="button" id="suEye" style="flex:none">👁️</button>
+        </div>
+      </div>
+      <div class="field"><label for="suKey">License Key *</label><input class="inp mono" id="suKey" placeholder="TOIRI-XXXX-0000" style="text-transform:uppercase">
+        <p class="sm mut" style="margin-top:5px">You received this key in your Toiri Tech account dashboard after purchase. The license will be activated for this site's domain (<b id="suDomain"></b>) — one key works on one site only.</p>
+      </div>
+      <p class="msg" id="suMsg"></p>
+      <button class="btn big" id="suBtn" style="width:100%">Activate License & Finish Setup</button>
+      <p class="sm mut" style="text-align:center;margin-top:12px">Once setup is done, you will go straight to the admin panel.</p>
+    </div>
+
+    <div id="setupDone" hidden style="text-align:center;padding:14px 0">
+      <p style="font-size:2.6rem">🎉</p>
+      <h1 style="font-size:1.35rem">Setup Complete!</h1>
+      <p class="mut" style="margin:8px 0 20px">Your license is active and the admin account has been created. Now arrange your products, prices and theme from the panel.</p>
+      <a class="btn big" href="/admin" style="width:100%">Go to Admin Panel</a>
+    </div>
+
+
+    <div id="setupReactivate" hidden>
+      <p style="font-size:2.2rem">🔑</p>
+      <h1 style="font-size:1.35rem">Activate License for This Domain</h1>
+      <p class="mut" style="margin:8px 0 16px">This site is already set up, but its license is not active for <b id="reDomain"></b>. If you moved this site to a new domain, ask Toiri Tech to reset your license first, then enter your key below to activate it for this domain.</p>
+      <div class="field"><label for="reKey">License Key *</label><input class="inp mono" id="reKey" placeholder="TOIRI-XXXX-0000" style="text-transform:uppercase"></div>
+      <p class="msg" id="reMsg"></p>
+      <button class="btn big" id="reBtn" style="width:100%">Activate License</button>
+      <p class="sm mut" style="text-align:center;margin-top:12px"><a href="/admin/login">Go to admin login</a></p>
+    </div>
+    <div id="setupAlready" hidden style="text-align:center;padding:14px 0">
+      <p style="font-size:2.2rem">🔐</p>
+      <h1 style="font-size:1.35rem">Setup Already Done</h1>
+      <p class="mut" style="margin:8px 0 20px">This site already has an admin account.</p>
+      <a class="btn big" href="/admin/login" style="width:100%">Go to Login</a>
+    </div>
+  </div>
+</div>
+<script is:inline>
+  (function () {
+    var $ = function (id) { return document.getElementById(id); };
+    $('suDomain').textContent = location.hostname;
+    fetch('/api/setup').then(function (r) { return r.json(); }).then(function (d) {
+      if (d.setupDone && d.licensed) { $('setupForm').hidden = true; $('setupAlready').hidden = false; }
+      else if (d.setupDone && !d.licensed) { $('setupForm').hidden = true; $('reDomain').textContent = location.hostname; $('setupReactivate').hidden = false; }
+    }).catch(function () {});
+    $('reBtn').addEventListener('click', function () {
+      var msg = $('reMsg'); var btn = $('reBtn');
+      btn.disabled = true; msg.style.color = '#5C6B62'; msg.textContent = 'Verifying license…';
+      fetch('/api/setup', { method: 'POST', headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ licenseKey: $('reKey').value, domain: location.hostname }) })
+        .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+        .then(function (res) {
+          if (res.ok && res.d.ok) { msg.style.color = '#1E7A46'; msg.textContent = 'License activated — opening your site…'; location.href = '/'; }
+          else { msg.style.color = '#B03A3A'; msg.textContent = (res.d && res.d.message) || 'Activation failed — please try again.'; btn.disabled = false; }
+        })
+        .catch(function () { msg.style.color = '#B03A3A'; msg.textContent = 'Could not reach the server — please try again.'; btn.disabled = false; });
+    });
+    $('suEye').addEventListener('click', function () {
+      var p = $('suPass');
+      var show = p.type === 'password';
+      p.type = show ? 'text' : 'password';
+      $('suEye').textContent = show ? '🙈' : '👁️';
+    });
+    $('suBtn').addEventListener('click', function () {
+      var msg = $('suMsg');
+      var btn = $('suBtn');
+      btn.disabled = true;
+      msg.style.color = '#5C6B62'; msg.textContent = 'Verifying license…';
+      fetch('/api/setup', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({
+          shopName: $('suShop').value,
+          username: $('suUser').value,
+          password: $('suPass').value,
+          licenseKey: $('suKey').value,
+          domain: location.hostname,
+        }),
+      }).then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+        .then(function (res) {
+          if (res.ok && res.d.ok) {
+            $('setupForm').hidden = true;
+            $('setupDone').hidden = false;
+          } else {
+            msg.style.color = '#B03A3A';
+            msg.textContent = (res.d && res.d.message) || 'Setup failed — please try again.';
+            btn.disabled = false;
+          }
+        })
+        .catch(function () {
+          msg.style.color = '#B03A3A';
+          msg.textContent = 'Could not reach the server — please try again.';
+          btn.disabled = false;
+        });
+    });
+  })();
+</script>
+</body></html>

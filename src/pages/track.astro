@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Track Your Order">
+  <div class="wrap pagebody" style="max-width:720px">
+    <div class="trackhead">
+      <span class="track-eyebrow">Live Order Tracking</span>
+      <h1>Track Your Order</h1>
+      <p class="mut">Real-time updates on your shipment progress</p>
+    </div>
+    <div class="card">
+      <form id="trackForm" style="display:grid;gap:12px">
+        <div class="field">
+          <label for="trackOrderNo">Order Number</label>
+          <input class="inp" id="trackOrderNo" placeholder="e.g. ORD-123456">
+        </div>
+        <div class="field">
+          <label for="trackPhone">Mobile Number</label>
+          <input class="inp" id="trackPhone" placeholder="01XXXXXXXXX" inputmode="tel">
+        </div>
+        <button class="btn big" type="submit" style="width:100%">Track Order</button>
+      </form>
+      <p class="msg" id="trackMsg" style="margin-bottom:0"></p>
+    </div>
+    <div id="trackResults" style="display:grid;gap:14px;margin-top:18px"></div>
+  </div>
+</Base>

@@ -1,0 +1,150 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="My Account">
+  <div class="wrap pagebody">
+    <p class="mut" id="accLoading">Loading your account…</p>
+    <div id="accMain" hidden>
+      <div class="accgrid">
+        <aside class="card accside">
+          <div class="acchead">
+            <span class="accavatar" id="accAvatar">?</span>
+            <div style="flex:1;min-width:0">
+              <h2 id="accName" style="font-size:1.12rem;line-height:1.25">—</h2>
+              <p class="mut sm" id="accMeta" style="margin-top:2px">—</p>
+            </div>
+            <button type="button" id="accMenuBtn" class="accburger" aria-label="Account menu" aria-expanded="false" aria-controls="accNav">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+            </button>
+          </div>
+          <nav class="accnav" id="accNav">
+            <button type="button" data-atab="dash" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7.5" height="7.5" rx="1.6"/><rect x="13" y="3.5" width="7.5" height="7.5" rx="1.6"/><rect x="3.5" y="13" width="7.5" height="7.5" rx="1.6"/><rect x="13" y="13" width="7.5" height="7.5" rx="1.6"/></svg>Dashboard</button>
+            <button type="button" data-atab="orders"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 11a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 8z"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/></svg>My Orders</button>
+            <button type="button" data-atab="coupons"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h11A2.5 2.5 0 0 1 20 8.5v2a2.5 2.5 0 0 0 0 5v2a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 17.5v-2a2.5 2.5 0 0 0 0-5v-2z"/><path d="M13 6v2m0 3v2m0 3v2" stroke-dasharray="1.5 3"/></svg>My Coupons</button>
+            <button type="button" data-atab="address"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.4-6.5-10.3A6.5 6.5 0 0 1 12 4a6.5 6.5 0 0 1 6.5 6.7C18.5 15.6 12 21 12 21z"/><circle cx="12" cy="10.6" r="2.3"/></svg>My Addresses</button>
+            <button type="button" data-atab="reviews"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 4.5 2.2 4.5 5 .7-3.6 3.5.9 5-4.5-2.4L7.5 18.2l.9-5L4.8 9.7l5-.7L12 4.5z"/></svg>My Reviews</button>
+            <button type="button" data-atab="support"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H4l2-3.2A8 8 0 1 1 21 12z"/><path d="M8.5 11h7m-7 3.2h4"/></svg>Support</button>
+            <button type="button" data-atab="profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.2" r="3.6"/><path d="M5 20.2c1.2-3.3 3.9-5 7-5s5.8 1.7 7 5"/></svg>Manage Profile</button>
+            <button type="button" data-atab="password"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10" width="15" height="10" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3"/></svg>Change Password</button>
+            <button type="button" data-atab="delete" class="danger"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V5.2A1.2 1.2 0 0 1 10.2 4h3.6A1.2 1.2 0 0 1 15 5.2V7m3 0-.8 12.2a2 2 0 0 1-2 1.8H8.8a2 2 0 0 1-2-1.8L6 7"/></svg>Delete Account</button>
+            <button type="button" id="logoutBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h3.5A2.5 2.5 0 0 1 20 6.5v11a2.5 2.5 0 0 1-2.5 2.5H14M10 8l-4 4 4 4m-4-4h11"/></svg>Logout</button>
+          </nav>
+        </aside>
+
+        <div class="acccontent">
+          <section class="accpanel" id="atab-dash">
+            <h3 class="accttl">Dashboard</h3>
+            <div class="statgrid" id="dashStats"></div>
+            <h4 class="accsub">Recent Orders</h4>
+            <div id="dashRecent" style="display:grid;gap:12px"></div>
+          </section>
+
+          <section class="accpanel" id="atab-orders" hidden>
+            <h3 class="accttl">My Orders</h3>
+            <div id="accOrders" style="display:grid;gap:12px"></div>
+            <div id="accEmpty" hidden class="card" style="text-align:center;padding:34px 22px">
+              <p style="font-size:2rem">📦</p>
+              <h3 style="margin:8px 0 6px">No orders yet</h3>
+              <p class="mut" style="margin-bottom:18px">Orders placed with your mobile number will appear here.</p>
+              <a class="btn" href="/">Start Shopping</a>
+            </div>
+          </section>
+
+          <section class="accpanel" id="atab-coupons" hidden>
+            <h3 class="accttl">My Coupons</h3>
+            <p class="mut" style="margin-bottom:14px">Coupons you can use right now — copy the code and apply it at checkout.</p>
+            <div id="couponList" style="display:grid;gap:12px"></div>
+          </section>
+
+          <section class="accpanel" id="atab-address" hidden>
+            <h3 class="accttl">My Addresses</h3>
+            <div id="addrList" style="display:grid;gap:12px"></div>
+            <button class="btn" type="button" id="addrNewBtn" style="margin-top:14px">+ Add New Address</button>
+            <form id="addrForm" class="card" hidden style="margin-top:16px">
+              <h4 class="accsub" id="addrFormTitle" style="margin-top:0">New Address</h4>
+              <div class="field"><label for="adLabel">Label</label><input class="inp" id="adLabel" placeholder="Home / Office" maxlength="30"></div>
+              <div class="field"><label for="adName">Full Name *</label><input class="inp" id="adName" placeholder="Full name"></div>
+              <div class="field"><label for="adPhone">Contact Number *</label><input class="inp" id="adPhone" inputmode="tel" placeholder="01XXXXXXXXX"></div>
+              <div class="field"><label for="adAddress">Full Address *</label><textarea class="inp" id="adAddress" rows="3" placeholder="House / building / street / area"></textarea></div>
+              <div class="frow">
+                <div class="field"><label for="adDistrict">District *</label><select class="inp" id="adDistrict"><option value="">Select District</option></select></div>
+                <div class="field"><label for="adThana">Thana *</label><select class="inp" id="adThana" disabled><option value="">Select Thana</option></select></div>
+              </div>
+              <label class="authcheck" style="margin:4px 0 12px"><input type="checkbox" id="adDefault"> Use as my default address</label>
+              <p class="msg" id="adMsg"></p>
+              <div style="display:flex;gap:10px;flex-wrap:wrap">
+                <button class="btn" type="submit" id="adSave">Save Address</button>
+                <button class="btn ghost" type="button" id="adCancel">Cancel</button>
+              </div>
+            </form>
+          </section>
+
+          <section class="accpanel" id="atab-reviews" hidden>
+            <h3 class="accttl">My Reviews</h3>
+            <p class="mut" style="margin-bottom:14px">Products you have bought and received — share your experience to help other customers.</p>
+            <div id="reviewList" style="display:grid;gap:12px"></div>
+          </section>
+
+          <section class="accpanel" id="atab-support" hidden>
+            <h3 class="accttl">Support</h3>
+            <div class="card" style="padding:22px;text-align:center">
+              <p style="font-size:2rem">💬</p>
+              <p style="margin:8px 0 6px"><b>সাহায্য দরকার?</b></p>
+              <p class="mut" style="max-width:26em;margin:0 auto 16px">অর্ডার, পেমেন্ট বা ডেলিভারি নিয়ে যেকোনো প্রশ্নে আমাদের WhatsApp-এ মেসেজ করুন — সকাল ৯টা থেকে রাত ১০টা পর্যন্ত উত্তর পাবেন।</p>
+              <a class="btn big" id="accWaBtn" href="https://wa.me/8801700000000" target="_blank" rel="noopener" style="background:#25D366;border-color:#25D366;color:#fff">WhatsApp-এ মেসেজ করুন</a>
+            </div>
+          </section>
+
+          <section class="accpanel" id="atab-profile" hidden>
+            <h3 class="accttl">Manage Profile</h3>
+            <form id="pfForm" class="card">
+              <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:6px">
+                <span class="accavatar" id="pfAvatar" style="width:72px;height:72px;font-size:1.8rem">?</span>
+                <div>
+                  <label class="btn ghost sm" for="pfPhoto" style="cursor:pointer">Upload Photo</label>
+                  <input type="file" id="pfPhoto" accept="image/*" hidden>
+                  <p class="mut sm" style="margin-top:6px">A square photo looks best.</p>
+                </div>
+              </div>
+              <div class="field"><label for="pfName">Full Name *</label><input class="inp" id="pfName" placeholder="Full name"></div>
+              <div class="field"><label for="pfPhone">Mobile Number *</label><input class="inp" id="pfPhone" inputmode="tel" placeholder="01XXXXXXXXX"></div>
+              <div class="field"><label for="pfEmail">Email Address</label><input class="inp" id="pfEmail" type="email" placeholder="Email address (optional)"></div>
+              <p class="msg" id="pfMsg"></p>
+              <button class="btn" type="submit" id="pfSave">Save Changes</button>
+            </form>
+          </section>
+
+          <section class="accpanel" id="atab-password" hidden>
+            <h3 class="accttl">Change Password</h3>
+            <form id="pwForm" class="card">
+              <div class="field"><label for="pwCur">Current Password *</label>
+                <div class="field-ic"><input class="inp" id="pwCur" type="password" autocomplete="current-password" placeholder="Current password"><button type="button" class="eye" data-for="pwCur" aria-label="Show password"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+              </div>
+              <div class="field"><label for="pwNew">New Password *</label>
+                <div class="field-ic"><input class="inp" id="pwNew" type="password" autocomplete="new-password" placeholder="At least 6 characters"><button type="button" class="eye" data-for="pwNew" aria-label="Show password"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+              </div>
+              <div class="field"><label for="pwNew2">Confirm New Password *</label>
+                <div class="field-ic"><input class="inp" id="pwNew2" type="password" autocomplete="new-password" placeholder="Repeat the new password"><button type="button" class="eye" data-for="pwNew2" aria-label="Show password"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+              </div>
+              <p class="msg" id="pwMsg"></p>
+              <button class="btn" type="submit">Update Password</button>
+            </form>
+          </section>
+
+          <section class="accpanel" id="atab-delete" hidden>
+            <h3 class="accttl" style="color:#B03A3A">Delete My Account</h3>
+            <div class="card">
+              <p style="margin-bottom:10px">Deleting your account is <b>permanent</b>. Your profile, saved addresses and sign-in will be removed. Your past orders stay in the shop's records so deliveries and accounts can be completed.</p>
+              <div class="field"><label for="delPass">Enter your password to confirm *</label>
+                <div class="field-ic"><input class="inp" id="delPass" type="password" autocomplete="current-password" placeholder="Your password"><button type="button" class="eye" data-for="delPass" aria-label="Show password"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+              </div>
+              <p class="msg" id="delMsg"></p>
+              <button class="btn dangerbtn" type="button" id="delBtn">Delete My Account</button>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script is:inline src="/js/bd-areas.js?v=1"></script>
+</Base>

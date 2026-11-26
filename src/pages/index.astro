@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>খাঁটি গুড় — খাঁটি খেজুরের গুড়ের রাজকীয় স্বাদ</title>
+<meta name="description" content="সরাসরি গাছীর হাত থেকে ১০০% খাঁটি খেজুরের গুড় — পাটালি, দানাদার, ঝোলা ও চকলেট গুড়। ক্যাশ অন ডেলিভারি, টেস্ট করে পেমেন্ট, সারাদেশে ডেলিভারি।">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='44' fill='%23131211' stroke='%23d4af37' stroke-width='6'/><circle cx='50' cy='50' r='18' fill='%23d4af37'/></svg>">
+<script is:inline>
+  // Theme gate — আসল থিম আসার আগে পেজ আড়াল থাকে, যাতে ব্যাকএন্ডে সেট করা থিমের
+  // বদলে ডিফল্ট (চারকোল) থিম এক মুহূর্তের জন্যও ফ্ল্যাশ না করে (FOUC ফিক্স, Base.astro-র মতোই)
+  document.documentElement.classList.add('tgate');
+  // কনফিগ ফেচ এখনই শুরু — পেজ রেন্ডারের সাথে প্যারালাল চলে; gur.js এই একই প্রমিস ব্যবহার করে
+  window.__cfgP = fetch('/api/site-config').then(function (r) { return r.json(); }).catch(function () { return null; });
+  // শেষ ভরসা: API ঝুলে গেলে ৪ সেকেন্ডে গেট উঠে যাবে
+  setTimeout(function () { document.documentElement.classList.remove('tgate'); }, 4000);
+  // থিম ক্যাশ — থাকলে রংগুলো এই মুহূর্তেই বসে যায় (gur.js-এর applyGurTheme-এর হুবহু একই ভ্যারিয়েবল)
+  try {
+    var t = JSON.parse(localStorage.getItem('cs-theme') || 'null');
+    // ক্যানভাস গার্ড: body-র ব্যাকগ্রাউন্ড ক্যানভাসে propagate হয় এবং body-র opacity দিয়ে আড়াল হয় না —
+    // তাই html-এ নিজে ব্যাকগ্রাউন্ড না দিলে গেট চলাকালেও চারকোল (#131211) ক্যানভাস দেখা যেত।
+    // ক্যাশ থাকলে ক্যাশের bg, না থাকলে নিরপেক্ষ সাদা — কালো ফ্রেম কখনো নয়।
+    // (আসল থিম প্রয়োগের সময় gur.js এই ইনলাইন ব্যাকগ্রাউন্ড তুলে দেয়।)
+    document.documentElement.style.background = (t && t.brand && t.bg) ? t.bg : '#FFFFFF';
+    if (t && t.brand) {
+      var r = document.documentElement.style;
+      r.setProperty('--brand', t.brand);
+      r.setProperty('--brand-d', t.dark || t.brand);
+      r.setProperty('--accent', t.accent || t.brand);
+      if (t.soft) r.setProperty('--soft', t.soft);
+      var TD = { bg: '#131211', surface: '#1A1815', surface2: '#221D10', text: '#ECE5D3', muted: '#B9AD8D', border: '#3A3319' };
+      for (var k in TD) r.setProperty('--' + k, t[k] || TD[k]);
+      var onC = function (hex) {
+        var n = parseInt(String(hex || '').replace('#', ''), 16);
+        if (isNaN(n)) return '#171307';
+        var lum = (0.299 * ((n >> 16) & 255) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255;
+        return lum > 0.62 ? '#171307' : '#FFFFFF';
+      };
+      r.setProperty('--on-brand', onC(t.brand));
+      r.setProperty('--on-accent', onC(t.accent || t.brand));
+    }
+  } catch (e) {}
+</script>
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/css/gur.css?v=3">
+</head>
+<body>
+
+<header class="navbar" id="top">
+  <div class="wrap nav-in">
+    <div class="logo" id="navLogo">খাঁটি গুড়</div>
+    <button class="burger" id="menuBtn" type="button" aria-label="মেনু" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+  <nav class="nav-menu" id="navMenu" hidden>
+    <div class="wrap nav-menu-in">
+      <a href="#top">হোম</a>
+      <a href="#" data-info>আমাদের সম্পর্কে</a>
+    </div>
+  </nav>
+</header>
+
+<main class="wrap">
+
+  <section class="hero" id="sec-hero">
+    <h1 id="heroTitle">খাঁটি খেজুরের গুড়ের<br>রাজকীয় স্বাদ</h1>
+    <div class="frame"><div class="inner"><img src="/img/gur3.jpg" alt="খাঁটি খেজুরের পাটালি ও ঝোলা গুড়"></div></div>
+    <p class="under" id="heroSub">ভোরের তাজা রস, ধীরে জ্বাল দেওয়া ঘন গুড় — প্রিয়জনের জন্য উপহার হোক, কিংবা নিজের পরিবারের শীতের আনন্দ।</p>
+    <a class="btn" href="#products">অর্ডার করুন</a>
+  </section>
+
+  <section class="trust" id="trustStrip">
+    <div><h3>ক্যাশ অন ডেলিভারি</h3><p>অগ্রিম ছাড়াই অর্ডার</p></div>
+    <div><h3>টেস্ট করে পেমেন্ট</h3><p>খেয়ে দেখে তারপর টাকা</p></div>
+    <div><h3>১০০% খাঁটি</h3><p>চিনি ও কেমিক্যাল মুক্ত</p></div>
+    <div><h3>সারাদেশে ডেলিভারি</h3><p id="trustDelivery">ঢাকায় ৳৬০ · বাইরে ৳১২০</p></div>
+  </section>
+
+  <section class="sec" id="products">
+    <h2 id="titleProducts">আমাদের গুড়</h2>
+    <div class="grid" id="productGrid"></div>
+  </section>
+
+  <section class="sec" id="sec-identify">
+    <h2 id="titleIdentify">খাঁটি গুড় চেনার উপায়</h2>
+    <div class="identify" id="identifyList">
+      <div class="id-row rev"><img src="/img/gur4.jpg" alt="স্বাদে চিনুন"><div class="id-txt"><h3>স্বাদে চিনুন</h3><p>খাঁটি গুড় মিষ্টি ও গভীর — নোনতা বা তিতা মানেই ভেজালের লক্ষণ।</p></div></div>
+      <div class="id-row"><img src="/img/gur3.jpg" style="object-position:right center" alt="ছুঁয়ে চিনুন"><div class="id-txt"><h3>ছুঁয়ে দেখুন</h3><p>খাঁটি পাটালি আঙুলের চাপে সামান্য নরম; পাথরের মতো শক্ত হলে সাবধান।</p></div></div>
+      <div class="id-row rev"><img src="/img/gur2-bowl.jpg" alt="রঙে বুঝুন"><div class="id-txt"><h3>রঙে বুঝুন</h3><p>গাঢ় বাদামি রং আর প্রাকৃতিক রসাল ভাবই খাঁটি গুড়ের পরিচয়।</p></div></div>
+      <div class="id-row"><img src="/img/gur3.jpg" style="object-position:left center" alt="ঘ্রাণে চিনুন"><div class="id-txt"><h3>ঘ্রাণে চিনুন</h3><p>খাঁটি গুড়ে খেজুর রসের নিজস্ব মিষ্টি ঘ্রাণ থাকে — পোড়া বা কেমিক্যালের গন্ধ মানেই সন্দেহ।</p></div></div>
+    </div>
+  </section>
+
+  <section class="sec" id="packages">
+    <h2 id="titlePackages">বিশেষ প্যাকেজ</h2>
+    <p class="sub">একসাথে নিলে বেশি সাশ্রয়</p>
+    <div class="packs" id="packageList"></div>
+    <p class="note" id="packNote">ডেলিভারি চার্জ — ঢাকার ভিতরে ৳৬০ · ঢাকার বাইরে ৳১২০ · পেমেন্ট গুড় হাতে পেয়ে, টেস্ট করার পর</p>
+  </section>
+
+  <section class="sec" id="sec-reviews">
+    <h2 id="titleReviews">ক্রেতাদের ভালোবাসা</h2>
+    <div class="slider">
+      <button class="s-arrow" id="revPrev" type="button" aria-label="আগের রিভিউ">❮</button>
+      <div class="s-viewport"><div class="s-track" id="revTrack"></div></div>
+      <button class="s-arrow" id="revNext" type="button" aria-label="পরের রিভিউ">❯</button>
+    </div>
+    <div class="s-dots" id="revDots"></div>
+  </section>
+
+  <section class="sec" id="sec-faq">
+    <h2 id="titleFaq">সাধারণ প্রশ্ন</h2>
+    <div class="faq" id="faqList">
+      <div class="faq-item"><button class="faq-q" type="button">গুড় কতদিন সংরক্ষণ করা যায়?<span class="faq-chev">▾</span></button><div class="faq-a"><p>শুকনো ও ঠান্ডা জায়গায় রাখলে পাটালি গুড় কয়েক মাস ভালো থাকে। ঝোলা গুড় ফ্রিজে রাখলে আরও দীর্ঘদিন সংরক্ষণ করা যায়।</p></div></div>
+      <div class="faq-item"><button class="faq-q" type="button">ডেলিভারি কতদিনে পাব?<span class="faq-chev">▾</span></button><div class="faq-a"><p>সারাদেশে সাধারণত ২–৪ দিনে পৌঁছে যায়। অর্ডারের পর আমরা কল করে কনফার্ম করি।</p></div></div>
+      <div class="faq-item"><button class="faq-q" type="button">পছন্দ না হলে?<span class="faq-chev">▾</span></button><div class="faq-a"><p>ডেলিভারি ম্যানের সামনে টেস্ট করে পছন্দ না হলে পেমেন্ট করতে হবে না — গুড় ফেরত নিয়ে যাওয়া হবে।</p></div></div>
+      <div class="faq-item"><button class="faq-q" type="button">পেমেন্ট কীভাবে করব?<span class="faq-chev">▾</span></button><div class="faq-a"><p>ক্যাশ অন ডেলিভারিতে পণ্য হাতে পেয়ে টাকা দিতে পারবেন। চাইলে বিকাশ বা নগদে Send Money করেও অর্ডার করা যায়।</p></div></div>
+    </div>
+  </section>
+
+  <section class="sec" id="order">
+    <h2>অর্ডার করুন</h2>
+    <form id="orderForm" novalidate>
+      <div class="field"><label for="fName">আপনার নাম</label><input id="fName" placeholder="নাম লিখুন" autocomplete="name"></div>
+      <div class="field"><label for="fPhone">মোবাইল নম্বর</label><input id="fPhone" placeholder="01XXXXXXXXX" inputmode="numeric" autocomplete="tel"></div>
+      <div class="grid2">
+        <div class="field"><label for="fDistrictBtn">জেলা</label>
+          <div class="acombo" id="fDistrictBox">
+            <input type="hidden" id="fDistrict" value="">
+            <button type="button" class="acombo-btn" id="fDistrictBtn" aria-haspopup="listbox" aria-expanded="false"><span class="acombo-txt is-ph">জেলা বেছে নিন</span><span class="acombo-chev">▾</span></button>
+            <div class="acombo-drop" hidden>
+              <div class="acombo-search"><input type="text" class="acombo-q" placeholder="জেলার নাম লিখে খুঁজুন" autocomplete="off"></div>
+              <ul class="acombo-list" role="listbox"></ul>
+            </div>
+          </div>
+        </div>
+        <div class="field"><label for="fThanaBtn">থানা / উপজেলা</label>
+          <div class="acombo" id="fThanaBox">
+            <input type="hidden" id="fThana" value="">
+            <button type="button" class="acombo-btn" id="fThanaBtn" aria-haspopup="listbox" aria-expanded="false" disabled><span class="acombo-txt is-ph">আগে জেলা বেছে নিন</span><span class="acombo-chev">▾</span></button>
+            <div class="acombo-drop" hidden>
+              <div class="acombo-search"><input type="text" class="acombo-q" placeholder="থানার নাম লিখে খুঁজুন" autocomplete="off"></div>
+              <ul class="acombo-list" role="listbox"></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="field"><label for="fAddr">সম্পূর্ণ ঠিকানা</label><textarea id="fAddr" rows="2" placeholder="বাসা / হোল্ডিং, রোড, এলাকা" autocomplete="street-address"></textarea></div>
+      <div class="field"><label>আপনার অর্ডার</label>
+        <div id="formSummary" style="background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:12px 14px"></div>
+      </div>
+      <div class="field"><label for="fCoupon">কুপন কোড (যদি থাকে)</label>
+        <div style="display:flex;gap:8px;align-items:flex-end">
+          <input id="fCoupon" placeholder="কুপন কোড লিখুন" style="flex:1;text-transform:uppercase" autocomplete="off">
+          <button type="button" class="copy-btn" id="couponApplyBtn" style="margin-left:0;padding:7px 16px;font-size:14px;white-space:nowrap;cursor:pointer">প্রয়োগ করুন</button>
+        </div>
+        <p id="couponMsg" style="font-size:13.5px;margin:6px 0 0" hidden></p>
+      </div>
+      <div class="field"><label>পেমেন্ট মেথড</label>
+        <div class="payopts">
+          <label class="payopt on" data-method="cod"><input type="radio" name="paym" value="cod" checked><img class="pm-logo" src="/img/pay/cash.svg" alt=""><span class="pm-txt"><b>ক্যাশ অন ডেলিভারি</b></span></label>
+          <label class="payopt" data-method="bkash"><input type="radio" name="paym" value="bkash"><img class="pm-logo" src="/img/pay/bkash.svg" alt="বিকাশ"><span class="pm-txt"><b>বিকাশ</b></span></label>
+          <label class="payopt" data-method="nagad"><input type="radio" name="paym" value="nagad"><img class="pm-logo" src="/img/pay/nagad.svg" alt="নগদ"><span class="pm-txt"><b>নগদ</b></span></label>
+        </div>
+      </div>
+      <div class="payfields" id="payFields" hidden>
+        <p class="pay-num-line">এই নম্বরে <b>Send Money</b> করুন: <b class="pay-num" id="payNumber">01XXX-XXXXXX</b> <button type="button" class="copy-btn" id="copyNumBtn">কপি</button></p>
+        <p class="pay-warn">⚠️ আমরা কখনো আপনার PIN বা OTP চাই না।</p>
+        <div class="field"><label for="fSender">যে নম্বর থেকে পাঠিয়েছেন</label><input id="fSender" placeholder="01XXXXXXXXX" inputmode="numeric"></div>
+        <div class="field"><label for="fTrx">ট্রান্সাকশন আইডি (TrxID)</label><input id="fTrx" placeholder="যেমন: 9HX7K2LM1P" style="text-transform:uppercase"></div>
+      </div>
+      <p class="err" id="formErr" hidden></p>
+      <button type="submit" class="submit-btn" id="submitBtn">অর্ডার সম্পন্ন করুন</button>
+    </form>
+    <div class="success" id="orderSuccess" hidden>
+      <div class="success-mark">✓</div>
+      <h3>ধন্যবাদ! আপনার অর্ডারটি গ্রহণ করা হয়েছে।</h3>
+      <p id="successText"></p>
+      <p class="success-note">আমরা শীঘ্রই কল করে অর্ডারটি কনফার্ম করব। পেমেন্ট ডেলিভারির সময়, গুড় টেস্ট করার পর।</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap foot-grid">
+    <div class="foot-col" id="about">
+      <div class="foot-logo" id="footLogo">খাঁটি গুড়</div>
+      <p id="footAbout">আমরা সরাসরি গাছীদের কাছ থেকে সংগ্রহ করা ১০০% খাঁটি খেজুরের গুড় সারা দেশে পৌঁছে দিই — কোনো চিনি, রং বা কেমিক্যাল ছাড়া। প্রতিটি অর্ডারেই থাকছে টেস্ট করে পেমেন্টের গ্যারান্টি।</p>
+    </div>
+    <div class="foot-col">
+      <h4>দ্রুত লিংক</h4>
+      <a href="#top">হোম</a>
+      <a href="#products">আমাদের গুড়</a>
+      <a href="#packages">বিশেষ প্যাকেজ</a>
+      <a href="#" data-info>যোগাযোগ</a>
+      <a href="#" data-info>আমাদের সম্পর্কে</a>
+    </div>
+    <div class="foot-col" id="contact">
+      <h4>যোগাযোগ</h4>
+      <p>মোবাইল / WhatsApp: <span id="footPhone">01XXX-XXXXXX</span></p>
+      <p>ইমেইল: <span id="footEmail">hello@example.com</span></p>
+      <p>সময়: <span id="footHours">সকাল ৯টা — রাত ১০টা (সপ্তাহে ৭ দিন)</span></p>
+      <p><span id="footAddr">ঢাকা, বাংলাদেশ</span></p>
+    </div>
+  </div>
+  <div class="wrap foot-social">
+    <a class="soc" href="#" data-soc="fb" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M13.5 21.5v-7.2h2.42l.36-2.8H13.5V9.7c0-.81.23-1.36 1.39-1.36h1.49V5.83c-.26-.03-1.14-.11-2.17-.11-2.15 0-3.62 1.31-3.62 3.72v2.06H8.16v2.8h2.43v7.2a10 10 0 0 0 2.91 0z"/></svg></a>
+    <a class="soc" href="#" data-soc="ig" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3.4" y="3.4" width="17.2" height="17.2" rx="4.6" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.3" cy="6.7" r="1.3"/></svg></a>
+    <a class="soc" href="#" data-soc="wa" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg></a>
+  </div>
+  <div class="foot-bottom"><div class="wrap" id="footCopy">© ২০২৬ খাঁটি গুড় — সর্বস্বত্ব সংরক্ষিত · ক্যাশ অন ডেলিভারি · টেস্ট করে পেমেন্ট · সারাদেশে ডেলিভারি</div></div>
+</footer>
+
+<button class="floatcart" id="floatCart" type="button" aria-label="কার্ট খুলুন">
+  <span class="fc-top"><svg viewBox="0 0 24 24"><path d="M5.5 8h13l-1.1 11a2 2 0 0 1-2 1.8H8.6a2 2 0 0 1-2-1.8L5.5 8z"/><path d="M8.8 10V6.4a3.2 3.2 0 0 1 6.4 0V10"/></svg><span id="fcItems">০টি পণ্য</span></span>
+  <span class="fc-bot" id="fcTotal">৳০</span>
+</button>
+
+<div class="modal-overlay" id="modalOverlay" hidden>
+  <div class="modal" role="dialog" aria-modal="true">
+    <button class="modal-close" id="modalClose" aria-label="বন্ধ করুন">✕</button>
+    <img class="modal-img" id="mImg" alt="">
+    <div class="modal-body">
+      <h3 id="mName"></h3>
+      <p class="modal-desc" id="mDesc"></p>
+      <ul class="modal-details" id="mDetails"></ul>
+      <div id="mVariants"></div>
+      <div class="per" id="mPer"></div>
+      <div class="wlabel">ওজন (কেজি)</div>
+      <div class="chips" id="mChips"></div>
+      <div class="total">মোট: <b id="mTotal"></b></div>
+      <button type="button" class="bnow" id="mBuy">Buy Now</button>
+      <button type="button" class="bcart" id="mAdd">Add to Cart</button>
+    </div>
+  </div>
+</div>
+
+<div class="drawer-overlay" id="drawerOverlay" hidden></div>
+<aside class="drawer" id="cartDrawer" hidden>
+  <div class="drawer-head"><h3>আপনার কার্ট</h3><button class="drawer-close" id="drawerClose" aria-label="বন্ধ করুন">✕</button></div>
+  <div class="drawer-items" id="drawerItems"></div>
+  <div class="drawer-suggest" id="drawerSuggest" hidden>
+    <h4 class="ds-title">কম্বো অফারে আরও সাশ্রয় করুন</h4>
+    <div class="ds-slider">
+      <button class="ds-arrow" id="dsPrev" type="button" aria-label="আগের কম্বো">❮</button>
+      <div class="ds-viewport"><div class="ds-track" id="dsTrack"></div></div>
+      <button class="ds-arrow" id="dsNext" type="button" aria-label="পরের কম্বো">❯</button>
+    </div>
+  </div>
+  <div class="drawer-foot">
+    <div class="drawer-total" id="drawerTotal"></div>
+    <button class="submit-btn" id="drawerCheckout">চেকআউট করুন</button>
+  </div>
+</aside>
+
+<div class="modal-overlay" id="infoOverlay" hidden>
+  <div class="modal info-modal" role="dialog" aria-modal="true">
+    <button class="modal-close" id="infoClose" aria-label="বন্ধ করুন">✕</button>
+    <div class="modal-body">
+      <h3>আমাদের সম্পর্কে</h3>
+      <p id="infoAbout">আমরা সরাসরি গাছীদের কাছ থেকে সংগ্রহ করা ১০০% খাঁটি খেজুরের গুড় সারা দেশে পৌঁছে দিই — কোনো চিনি, রং বা কেমিক্যাল ছাড়া। শীতের ভোরে সংগ্রহ করা তাজা রস ঐতিহ্যবাহী পদ্ধতিতে জ্বাল দিয়ে তৈরি হয় প্রতিটি পাটালি, ঝোলা আর দানাদার গুড়।</p>
+      <p>প্রতিটি অর্ডার পাঠানোর আগে ওজন ও মান যাচাই করা হয়, আর প্রতিটি ডেলিভারিতেই থাকছে টেস্ট করে পেমেন্টের গ্যারান্টি — পছন্দ না হলে টাকা দেওয়ার কোনো বাধ্যবাধকতা নেই।</p>
+      <h4>যোগাযোগ</h4>
+      <div class="info-rows">
+        <p><b>মোবাইল / WhatsApp:</b> <span id="infoPhone">01XXX-XXXXXX</span></p>
+        <p><b>ইমেইল:</b> <span id="infoEmail">hello@example.com</span></p>
+        <p><b>সময়:</b> <span id="infoHours">সকাল ৯টা — রাত ১০টা (সপ্তাহে ৭ দিন)</span></p>
+        <p><b>ঠিকানা:</b> <span id="infoAddr">ঢাকা, বাংলাদেশ</span></p>
+      </div>
+      <div class="info-social">
+        <a class="soc" href="#" data-soc="fb" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M13.5 21.5v-7.2h2.42l.36-2.8H13.5V9.7c0-.81.23-1.36 1.39-1.36h1.49V5.83c-.26-.03-1.14-.11-2.17-.11-2.15 0-3.62 1.31-3.62 3.72v2.06H8.16v2.8h2.43v7.2a10 10 0 0 0 2.91 0z"/></svg></a>
+        <a class="soc" href="#" data-soc="ig" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3.4" y="3.4" width="17.2" height="17.2" rx="4.6" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.3" cy="6.7" r="1.3"/></svg></a>
+        <a class="soc" href="#" data-soc="wa" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg></a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script is:inline src="/js/bd-areas.js"></script>
+<script is:inline src="/js/gur.js?v=10"></script>
+</body>
+</html>

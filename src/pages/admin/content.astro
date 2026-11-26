@@ -1,0 +1,89 @@
+---
+import Admin from '../../layouts/Admin.astro';
+---
+<Admin title="হোমপেজ ও কন্টেন্ট" active="content" heading="হোমপেজ ও কন্টেন্ট" headingKey="nav_content" sub="ল্যান্ডিং পেজের লেখা, ট্রাস্ট আইটেম, চেনার উপায়, রিভিউ ও FAQ" subKey="sub_content">
+  <!-- হোমপেজ -->
+  <div class="card panel">
+    <div class="ph"><h3>🏠 হোমপেজ (ল্যান্ডিং)</h3></div>
+    <div class="field"><label for="cnHeroTitle">হিরো শিরোনাম (Enter দিয়ে লাইন ভাঙা যাবে)</label><textarea class="inp" id="cnHeroTitle" rows="2"></textarea></div>
+    <div class="field"><label for="cnHeroSub">হিরো সাবটাইটেল</label><textarea class="inp" id="cnHeroSub" rows="2"></textarea></div>
+    <p class="sm" style="font-weight:700;margin-top:14px">সেকশনের শিরোনাম</p>
+    <div class="grid2">
+      <div class="field"><label for="cnSecTitleProducts">প্রোডাক্ট সেকশন</label><input class="inp" id="cnSecTitleProducts"></div>
+      <div class="field"><label for="cnSecTitlePackages">প্যাকেজ সেকশন</label><input class="inp" id="cnSecTitlePackages"></div>
+      <div class="field"><label for="cnSecTitleIdentify">চেনার উপায় সেকশন</label><input class="inp" id="cnSecTitleIdentify"></div>
+      <div class="field"><label for="cnSecTitleReviews">রিভিউ সেকশন</label><input class="inp" id="cnSecTitleReviews"></div>
+      <div class="field"><label for="cnSecTitleFaq">FAQ সেকশন</label><input class="inp" id="cnSecTitleFaq"></div>
+    </div>
+    <div class="field"><label>ট্রাস্ট আইটেম</label>
+      <div id="cnTrustList"></div>
+      <button class="btn ghost sm" id="cnTrustAdd" type="button">+ আইটেম যোগ করুন</button>
+      <p class="sm mut" style="margin-top:6px">হোমপেজের ট্রাস্ট অংশে এই আইটেমগুলো দেখায়। প্রতিটা আইটেমে শিরোনাম ও ছোট বিবরণ দিন।</p>
+    </div>
+    <div class="field"><label>খাঁটি গুড় চেনার উপায় — পয়েন্ট</label>
+      <div id="cnIdentifyList"></div>
+      <button class="btn ghost sm" id="cnIdentifyAdd" type="button">+ পয়েন্ট যোগ করুন</button>
+      <p class="sm mut" style="margin-top:6px">প্রতিটা পয়েন্টে শিরোনাম, বিবরণ ও ছবি দিন। ছবি বদলাতে "ছবি বদলান" বাটনে নতুন ছবি আপলোড করুন।</p>
+    </div>
+    <p class="msg" id="cnMsg"></p>
+    <button class="btn" id="cnSave" type="button" style="margin-top:10px" data-i18n="btn_save_home">হোমপেজ কন্টেন্ট সেভ করুন</button>
+  </div>
+
+  <!-- প্রোমো পপআপ -->
+  <div class="card panel">
+    <div class="ph"><h3>🎉 Promo Popup (Homepage)</h3></div>
+    <p class="sm mut">A popup shown once per visit on the homepage — like an offer-zone welcome offer. Set an image and/or title, choose where it links, and turn it on.</p>
+    <div class="field"><label for="setPopupEnabled">Popup</label>
+      <select class="inp" id="setPopupEnabled"><option value="0">Off</option><option value="1">On</option></select>
+    </div>
+    <div class="field"><label>Popup Image</label><input type="hidden" id="setPopupImage">
+      <div style="display:flex;gap:10px;align-items:center">
+        <img id="setPopupImagePrev" alt="" style="width:96px;height:54px;object-fit:cover;border-radius:8px;border:1px solid var(--line);visibility:hidden">
+        <label class="btn ghost sm" style="cursor:pointer">📷 Upload image<input type="file" id="setPopupImageFile" accept="image/*" hidden></label>
+        <span class="sm mut" id="setPopupImageState"></span>
+      </div>
+    </div>
+    <div class="grid2">
+      <div class="field"><label for="setPopupTitle">Title</label><input class="inp" id="setPopupTitle" placeholder="e.g. Special Offer"></div>
+      <div class="field"><label for="setPopupLink">Button Link</label><input class="inp" id="setPopupLink" placeholder="#packages"></div>
+    </div>
+    <div class="field"><label for="setPopupSub">Subtitle</label><input class="inp" id="setPopupSub" placeholder="e.g. Up to 20% off on selected items"></div>
+    <p class="msg" id="setMsg3"></p>
+    <button class="btn big" id="setSave3" type="button" style="margin-top:8px">Save Popup Settings</button>
+  </div>
+
+  <!-- রিভিউ -->
+  <div class="card panel">
+    <div class="ph"><h3 data-i18n="reviews_h">⭐ ক্রেতার রিভিউ</h3><span class="chip2" id="rvCount">—</span></div>
+    <div id="rvList" style="display:grid;gap:12px;margin-bottom:18px"></div>
+    <div class="grid2">
+      <div class="field"><label for="rvName" data-i18n="label_rev_name">ক্রেতার নাম</label><input class="inp" id="rvName"></div>
+      <div class="field"><label for="rvRole">শহর</label><input class="inp" id="rvRole" placeholder="যেমন: ঢাকা"></div>
+      <div class="field"><label for="rvRating" data-i18n="label_rating">রেটিং</label>
+        <select class="inp" id="rvRating"><option value="5">⭐⭐⭐⭐⭐ (৫)</option><option value="4">⭐⭐⭐⭐ (৪)</option><option value="3">⭐⭐⭐ (৩)</option><option value="2">⭐⭐ (২)</option><option value="1">⭐ (১)</option></select>
+      </div>
+    </div>
+    <div class="field"><label for="rvText" data-i18n="label_rev_text">রিভিউ</label><textarea class="inp" id="rvText" rows="2"></textarea></div>
+    <div class="field"><label for="rvImageFile">Customer Photo</label><input type="file" id="rvImageFile" accept="image/*"><input type="hidden" id="rvImage"><div class="imgprev" id="rvImagePrev"></div><span class="mut sm" id="rvImageState"></span></div>
+    <label class="checkline"><input type="checkbox" id="rvActive" checked> <span data-i18n="check_active">সক্রিয়</span></label>
+    <p class="msg" id="rvMsg"></p>
+    <div style="display:flex;gap:10px;margin-top:10px">
+      <button class="btn" id="rvSave" type="button" data-i18n="btn_rev_save">রিভিউ সেভ করুন</button>
+      <button class="btn ghost" id="rvCancel" type="button" data-i18n="btn_rev_new">নতুন রিভিউ</button>
+    </div>
+  </div>
+
+  <!-- FAQ -->
+  <div class="card panel">
+    <div class="ph"><h3 data-i18n="faq_h">❓ সাধারণ জিজ্ঞাসা (FAQ)</h3><span class="chip2" id="fqCount">—</span></div>
+    <div id="fqList" style="display:grid;gap:12px;margin-bottom:18px"></div>
+    <div class="field"><label for="fqQ" data-i18n="label_q">প্রশ্ন</label><input class="inp" id="fqQ"></div>
+    <div class="field"><label for="fqA" data-i18n="label_a">উত্তর</label><textarea class="inp" id="fqA" rows="2"></textarea></div>
+    <label class="checkline"><input type="checkbox" id="fqActive" checked> <span data-i18n="check_active">সক্রিয়</span></label>
+    <p class="msg" id="fqMsg"></p>
+    <div style="display:flex;gap:10px;margin-top:10px">
+      <button class="btn" id="fqSave" type="button" data-i18n="btn_faq_save">FAQ সেভ করুন</button>
+      <button class="btn ghost" id="fqCancel" type="button" data-i18n="btn_faq_new">নতুন FAQ</button>
+    </div>
+  </div>
+</Admin>

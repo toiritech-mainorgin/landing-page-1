@@ -1541,24 +1541,53 @@
   }
 
   /* ── Tracking ── */
+  /* কুরিয়ারের লাইভ স্ট্যাটাস থেকে যাত্রার ধাপ (টাইমলাইন) — Cancelled/Returned/On Hold ধাপ নয়, সরাসরি লেখা হিসেবে যাবে */
+  function courierStageIdx(status) {
+    var s = ' ' + String(status || '').toLowerCase().replace(/_/g, ' ') + ' ';
+    if (/cancel/.test(s) || /return/.test(s) || /hold/.test(s)) return -1;
+    if (/out for delivery|ready for delivery/.test(s)) return 3;
+    if (/delivered/.test(s)) return 4;
+    if (/transit|on the way/.test(s)) return 2;
+    if (/picked|collected/.test(s)) return 1;
+    if (/pending|pickup|request|accepted|created|booked|review/.test(s)) return 0;
+    return -2;
+  }
   function trackCardHtml(o) {
     var stCls = o.status === 'Delivered' ? 'ok' : (o.status === 'Cancelled' ? 'bad' : (o.status === 'Returned' ? 'ret' : (o.status === 'Confirmed' ? 'info' : 'wait')));
     var head = '<div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">' +
       '<b class="mono">' + esc(o.orderNo) + '</b><span class="st ' + stCls + '">' + esc(o.status) + '</span></div>';
     var body = '<p class="sm mut" style="margin-top:8px">' + o.items.map(function (i) { return esc(i.name) + ' × ' + bn(i.qty); }).join(', ') + '</p>' +
       '<p style="margin-top:4px">Total: <b>' + taka(o.total) + '</b></p>';
+    var courierHtml = '';
+    if (o.consignmentId) {
+      var cName = o.courier === 'steadfast' ? 'Steadfast' : 'Pathao';
+      var cStage = courierStageIdx(o.courierStatus);
+      var courierSteps = '';
+      if (cStage >= 0) {
+        var cLabels = ['Pending', 'Picked', 'In Transit', 'Out for Delivery', 'Delivered'];
+        courierSteps = '<div class="steps" style="margin:12px 0 2px">' + cLabels.map(function (lab, i) {
+          return '<div class="step' + (i <= cStage ? ' done' : '') + (i === cStage ? ' now' : '') + '">' + lab + '</div>';
+        }).join('') + '</div>';
+      }
+      courierHtml = '<div style="margin-top:12px;padding:10px 12px;border:1px dashed #C9BFA8;border-radius:10px">' +
+        '<p class="sm" style="margin:0">🚚 Courier: <b>' + cName + '</b></p>' +
+        '<p class="sm mut" style="margin:4px 0 0">Consignment: <span class="mono">' + esc(o.consignmentId) + '</span></p>' +
+        (o.courierStatus ? '<p class="sm" style="margin:4px 0 0">Delivery Status: <b>' + esc(o.courierStatus) + '</b></p>' : '') +
+        courierSteps +
+        '</div>';
+    }
     if (o.status === 'Cancelled') {
-      return '<div class="card">' + head + '<p class="sm" style="margin-top:10px;color:#B03A3A">This order was cancelled. If you paid in advance, we will contact you about a refund.</p>' + body + '</div>';
+      return '<div class="card">' + head + '<p class="sm" style="margin-top:10px;color:#B03A3A">This order was cancelled. If you paid in advance, we will contact you about a refund.</p>' + courierHtml + body + '</div>';
     }
     if (o.status === 'Returned') {
-      return '<div class="card">' + head + '<p class="sm" style="margin-top:10px;color:#6D28A8">This order was returned. If you paid in advance, we will contact you about a refund.</p>' + body + '</div>';
+      return '<div class="card">' + head + '<p class="sm" style="margin-top:10px;color:#6D28A8">This order was returned. If you paid in advance, we will contact you about a refund.</p>' + courierHtml + body + '</div>';
     }
     var idx = o.status === 'Delivered' ? 2 : (o.status === 'Confirmed' ? 1 : 0);
     var labels = ['Order Placed', 'Confirmed', 'Delivered'];
     var steps = '<div class="steps">' + labels.map(function (lab, i) {
       return '<div class="step' + (i <= idx ? ' done' : '') + (i === idx ? ' now' : '') + '">' + lab + '</div>';
     }).join('') + '</div>';
-    return '<div class="card">' + head + steps + body + '</div>';
+    return '<div class="card">' + head + steps + courierHtml + body + '</div>';
   }
   function initTrack() {
     var form = el('trackForm');

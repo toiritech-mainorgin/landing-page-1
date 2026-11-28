@@ -1832,6 +1832,15 @@
     try { showMk(sessionStorage.getItem('mk_tab') || 'tracking'); } catch (e) { showMk('tracking'); }
 
     bindImageUpload('mkOgImageFile', 'mkOgImage', 'mkOgImagePrev', 'mkOgImageState');
+
+    var mkFeedUrlEl = el('mkFeedUrl');
+    if (mkFeedUrlEl) mkFeedUrlEl.value = location.origin + '/api/feed/meta';
+    var mkFeedCopyBtn = el('mkFeedCopy');
+    if (mkFeedCopyBtn && mkFeedUrlEl) mkFeedCopyBtn.addEventListener('click', function () {
+      function done() { mkFeedCopyBtn.textContent = 'Copied ✓'; setTimeout(function () { mkFeedCopyBtn.textContent = 'Copy'; }, 1600); }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(mkFeedUrlEl.value).then(done, done);
+      else { mkFeedUrlEl.select(); try { document.execCommand('copy'); } catch (e) {} done(); }
+    });
     api('/api/admin/settings').then(function (res) {
       if (!res.ok || !res.data.ok) return;
       var s = res.data.settings || {};
